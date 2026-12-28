@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Assistance Technique - Collège</title>
+  <style>
+    /* --- STYLE INSTITUTIONNEL EXACT --- */
+    @font-face { font-family: Marianne; font-weight: 400; font-display: swap;
+      src: url(https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.12.1/dist/fonts/Marianne-Regular.woff2); }
+    @font-face { font-family: Marianne; font-weight: 700; font-display: swap;
+      src: url(https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.12.1/dist/fonts/Marianne-Bold.woff2); }
+    :root { --bleu: #000091; --rouge: #e1000f; --info: #0063cb; --texte: #161616;
+      --gris: #f6f6f6; --bord: #dddddd; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Marianne, Arial, sans-serif; color: var(--texte); background: #fff;
+      line-height: 1.55; min-height: 100vh; display: flex; flex-direction: column; -webkit-text-size-adjust: 100%; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid #0a76f6; outline-offset: 2px; }
+    .entete { display: flex; gap: .85rem; align-items: center; padding: 1.4rem 1.5rem 1.1rem;
+      border-bottom: 1px solid var(--bord); box-shadow: 0 4px 12px rgba(0,0,18,.1); position: relative; }
+    .entete::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px;
+      background: linear-gradient(90deg, var(--bleu) 33.33%, #fff 33.33% 66.66%, var(--rouge) 66.66%); }
+    .logo { background: var(--bleu); color: #fff; font-weight: 700; padding: .65rem .7rem; }
+    main { flex: 1; width: 100%; max-width: 70rem; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 1.5rem; }
+    h1::after { content: ""; display: block; width: 4rem; height: 4px; margin-top: .6rem; background: var(--bleu); }
+    h2 { color: var(--bleu); font-size: 1.2rem; margin: .5rem 0; }
+    p { margin-bottom: .75rem; }
+    .info { display: flex; border: 1px solid var(--info); margin-bottom: 1.5rem; }
+    .info::before { content: "!"; flex: 0 0 2.6rem; text-align: center; padding-top: .8rem;
+      background: var(--info); color: #fff; font-weight: 700; font-size: 1.3rem; }
+    .info p { margin: 0; padding: .9rem 1rem; }
+    .carte { border: 1px solid var(--bord); border-bottom: 4px solid var(--bleu); padding: 1.25rem; margin-bottom: 1rem; }
+    .carte.urgent { border-bottom-color: var(--rouge); }
+    .badge { background: #e8edff; color: var(--info); border-radius: .25rem; padding: .1rem .5rem;
+      font-size: .8rem; font-weight: 700; }
+    .urgent .badge { background: var(--rouge); color: #fff; }
+    .btn { font: inherit; background: var(--bleu); color: #fff; border: 1px solid var(--bleu);
+      padding: .5rem 1rem; cursor: pointer; touch-action: manipulation; }
+    .btn:hover { background: #1212ff; }
+    .btn.secondaire { background: #fff; color: var(--bleu); }
+    input, select, textarea { font: inherit; width: 100%; padding: .55rem .75rem; margin-bottom: 1rem;
+      background: #eee; border: 0; border-radius: .25rem .25rem 0 0; box-shadow: inset 0 -2px 0 #3a3a3a; }
+    input[type=checkbox], input[type=radio] { width: auto; margin-right: .4rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid var(--bord); padding: .6rem; text-align: left; }
+    th { background: var(--gris); }
+    footer { border-top: 2px solid var(--bleu); padding: 1.5rem; text-align: center; font-weight: 700; }
+
+    /* --- RÈGLES COMPLÉMENTAIRES --- */
+    .champ { margin-bottom: 1rem; }
+    .champ label { display: block; font-weight: 700; margin-bottom: .25rem; font-size: .95rem; }
+    .champ input, .champ select, .champ textarea { margin-bottom: 0; }
+    .grille-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .code-box { background: var(--gris); border: 1px solid var(--bord); padding: 1rem; margin: 1rem 0; font-weight: 700; word-break: break-all; }
+    .admin-section { margin-top: 2rem; border-top: 2px solid var(--bord); padding-top: 1.5rem; }
+    .liste-champs { margin-top: 1rem; }
+    .item-champ { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .5rem;
+      border-bottom: 1px solid var(--bord); background: var(--gris); margin-bottom: .5rem; flex-wrap: wrap; }
+    .nav-admin { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: .5rem; }
+    .centre-portail { text-align: center; padding: 3rem 1rem; }
+    .erreur-msg { color: var(--rouge); font-weight: 700; margin-bottom: 1rem; }
+
+    @media (max-width: 900px) {
+      main { padding: 1.5rem 1rem; }
+      h1 { font-size: 1.8rem; }
+    }
+    @media (max-width: 640px) {
+      .entete { padding: 1.1rem 1rem .9rem; }
+      h1 { font-size: 1.5rem; }
+      .grille-2 { grid-template-columns: 1fr; }
+      table { display: block; overflow-x: auto; white-space: nowrap; }
+      .nav-admin { flex-direction: column; align-items: flex-start; }
+      .btn { width: 100%; text-align: center; }
+      .item-champ .btn { width: auto; }
+      .centre-portail { padding: 1.5rem .5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="entete">
+    <span class="logo">RF</span>
+    <div>
+      <strong id="nom-college">Collège Jean Jaurès</strong><br>
+      <span id="ville-college">Ville</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. PORTAIL -->
+    <section id="vue-portail">
+      <div class="centre-portail">
+        <h1>Accès à la plateforme</h1>
+        <div class="info" style="text-align:left; max-width: 40rem; margin: 1.5rem auto;">
+          <p>Vous devez confirmer votre souhait avant d'accéder au formulaire d'assistance technique.</p>
+        </div>
+        <article class="carte" style="max-width: 40rem; margin: 0 auto;">
+          <span class="badge">Portail</span>
+          <h2>Je Souhaite accéder à la plateforme.</h2>
+          <p>Cliquez sur le bouton ci-dessous pour ouvrir le formulaire de création de ticket.</p>
+          <button class="btn" id="btn-entrer">Je Souhaite accéder à la plateforme.</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. FORMULAIRE PUBLIC -->
+    <section id="vue-publique" hidden>
+      <h1 id="titre-principal">Assistance technique</h1>
+      <div class="info"><p id="message-info"></p></div>
+      <div id="zone-alertes"></div>
+
+      <article class="carte">
+        <span class="badge">Formulaire</span>
+        <h2>Créer un ticket d'assistance</h2>
+        <p>Renseignez les informations ci-dessous. Un fichier récapitulatif sera généré automatiquement.</p>
+
+        <form id="form-ticket">
+          <div id="conteneur-champs"></div>
+          <button type="submit" class="btn">Créer le ticket</button>
+        </form>
+
+        <div id="resultat-ticket" hidden>
+          <div class="code-box">
+            Ticket créé avec succès.<br>
+            Code de référence : <span id="affichage-ref"></span>
+          </div>
+          <p>Le fichier récapitulatif a été téléchargé automatiquement.</p>
+          <p><strong>Consigne :</strong> Revenez dans moins de 3h00.</p>
+          <button class="btn secondaire" id="btn-nouveau-ticket">Créer un autre ticket</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. ADMIN -->
+    <section id="vue-admin" hidden>
+      <div id="admin-login">
+        <h1>Connexion Direction</h1>
+        <div class="info"><p>Cet espace est réservé aux membres de la direction. Veuillez vous authentifier.</p></div>
+        <article class="carte" style="max-width: 30rem;">
+          <span class="badge">Authentification</span>
+          <h2>Connexion</h2>
+          <p id="login-erreur" class="erreur-msg" hidden></p>
+          <form id="form-login">
+            <div class="champ">
+              <label for="login-email">Adresse e-mail</label>
+              <input type="email" id="login-email" required>
+            </div>
+            <div class="champ">
+              <label for="login-password">Mot de passe</label>
+              <input type="password" id="login-password" required>
+            </div>
+            <button type="submit" class="btn">Se connecter</button>
+          </form>
+        </article>
+      </div>
+
+      <div id="admin-contenu" hidden>
+        <div class="nav-admin">
+          <h1>Administration</h1>
+          <div>
+            <button class="btn secondaire" id="btn-retour-public">Retour au site public</button>
+            <button class="btn secondaire" id="btn-deconnexion">Déconnexion</button>
+          </div>
+        </div>
+
+        <article class="carte">
+          <span class="badge">Communication</span>
+          <h2>Messages d'alerte & Style CSS</h2>
+          <div class="champ">
+            <label for="input-alerte">Nouveau message d'alerte</label>
+            <input type="text" id="input-alerte" placeholder="Exemple : Maintenance prévue ce soir à 18h00">
+          </div>
+          <button class="btn" id="btn-ajouter-alerte">Publier l'alerte</button>
+
+          <div class="champ" style="margin-top:1.5rem;">
+            <label for="input-css">Feuille de style personnalisée (Style.css)</label>
+            <textarea id="input-css" rows="3" placeholder="Exemple : h1 { color: #000091; }"></textarea>
+          </div>
+          <button class="btn secondaire" id="btn-appliquer-css">Appliquer le style CSS</button>
+        </article>
+
+        <article class="carte">
+          <span class="badge">Suivi</span>
+          <h2>Gestion des tickets</h2>
+          <table>
+            <thead>
+              <tr><th>Référence</th><th>Date</th><th>Détails</th><th>Action</th></tr>
+            </thead>
+            <tbody id="tbody-tickets"><tr><td colspan="4">Chargement...</td></tr></tbody>
+          </table>
+        </article>
+
+        <article class="carte">
+          <span class="badge">Configuration</span>
+          <h2>Personnalisation A à Z</h2>
+          <div class="grille-2">
+            <div class="champ"><label for="admin-college">Nom du collège</label><input type="text" id="admin-college"></div>
+            <div class="champ"><label for="admin-ville">Ville</label><input type="text" id="admin-ville"></div>
+          </div>
+          <div class="champ"><label for="admin-titre">Titre principal de la page</label><input type="text" id="admin-titre"></div>
+          <div class="champ"><label for="admin-info">Message d'information (bulle bleue)</label><input type="text" id="admin-info"></div>
+          <button class="btn" id="btn-save-identite">Enregistrer les textes</button>
+
+          <div class="admin-section">
+            <h2>Champs du formulaire de ticket</h2>
+            <div class="grille-2">
+              <div class="champ"><label for="nouveau-champ-nom">Nom du champ</label><input type="text" id="nouveau-champ-nom" placeholder="Ex : Salle de classe"></div>
+              <div class="champ">
+                <label for="nouveau-champ-type">Type de champ</label>
+                <select id="nouveau-champ-type">
+                  <option value="text">Texte court</option>
+                  <option value="textarea">Texte long</option>
+                  <option value="select">Liste déroulante</option>
+                </select>
+              </div>
+            </div>
+            <div class="champ" id="wrapper-options-select" hidden>
+              <label for="nouveau-champ-options">Options (séparées par des virgules)</label>
+              <input type="text" id="nouveau-champ-options" placeholder="Ex: Ordinateur, Vidéoprojecteur, Réseau">
+            </div>
+            <button class="btn secondaire" id="btn-ajouter-champ">Ajouter ce champ</button>
+            <div class="liste-champs" id="liste-champs-admin"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>Liberté · Égalité · Fraternité</footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+      from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, setDoc, getDoc }
+      from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCXmutH9PaDwEo8dxZizJYoQGV7IGFcbek",
+      authDomain: "ticket-assistance.firebaseapp.com",
+      projectId: "ticket-assistance",
+      storageBucket: "ticket-assistance.firebasestorage.app",
+      messagingSenderId: "704246669453",
+      appId: "1:704246669453:web:8c9cb8b76bc7fd385a82c4"
+    };
+
+    const ADMIN_UID = "FHJbGQe2HNfy7pwQTyoyCDTWJKg1";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const state = {
+      college: "Collège Jean Jaurès",
+      ville: "Ville",
+      titre: "Assistance technique",
+      info: "Bienvenue sur la plateforme d'assistance technique du collège. Remplissez le formulaire pour créer un ticket.",
+      alertes: [],
+      cssPerso: "",
+      champs: [
+        { id: "nom", label: "Nom et prénom", type: "text", required: true },
+        { id: "classe", label: "Classe (ex: 3ème B)", type: "text", required: true },
+        { id: "categorie", label: "Type de problème", type: "select", options: ["Ordinateur", "Connexion / Réseau", "Vidéoprojecteur", "Autre"], required: true },
+        { id: "description", label: "Description du problème", type: "textarea", required: true }
+      ]
+    };
+
+    async function chargerConfig() {
+      try {
+        const snap = await getDoc(doc(db, "config", "site"));
+        if (snap.exists()) {
+          Object.assign(state, snap.data());
+          appliquerTextes();
+          afficherAlertes();
+          afficherChampsFormulaire();
+          afficherListeChampsAdmin();
+          if (state.cssPerso) appliquerCSS(state.cssPerso);
+        } else {
+          appliquerTextes();
+          afficherAlertes();
+        }
+      } catch (e) {
+        console.warn("Config non chargée :", e);
+        appliquerTextes();
+      }
+    }
+
+    async function sauvegarderConfig() {
+      await setDoc(doc(db, "config", "site"), {
+        college: state.college,
+        ville: state.ville,
+        titre: state.titre,
+        info: state.info,
+        alertes: state.alertes,
+        cssPerso: state.cssPerso,
+        champs: state.champs
+      });
+    }
+
+    async function init() {
+      afficherChampsFormulaire();
+      afficherListeChampsAdmin();
+      await chargerConfig();
+      verifierRoute();
+      window.addEventListener('popstate', verifierRoute);
+    }
+
+    function verifierRoute() {
+      const path = window.location.pathname;
+      const estAdmin = path.endsWith('/admin') || window.location.hash === '#admin';
+
+      document.getElementById('vue-portail').hidden = estAdmin;
+      document.getElementById('vue-publique').hidden = true;
+      document.getElementById('vue-admin').hidden = !estAdmin;
+
+      if (estAdmin) {
+        onAuthStateChanged(auth, (user) => {
+          const estAutorise = user && user.uid === ADMIN_UID;
+          if (estAutorise) {
+            document.getElementById('admin-login').hidden = true;
+            document.getElementById('admin-contenu').hidden = false;
+            document.getElementById('admin-college').value = state.college;
+            document.getElementById('admin-ville').value = state.ville;
+            document.getElementById('admin-titre').value = state.titre;
+            document.getElementById('admin-info').value = state.info;
+            chargerTicketsAdmin();
+            afficherListeChampsAdmin();
+          } else {
+            document.getElementById('admin-login').hidden = false;
+            document.getElementById('admin-contenu').hidden = true;
+            if (user) {
+              signOut(auth);
+              const erreurEl = document.getElementById('login-erreur');
+              erreurEl.textContent = "Accès refusé : ce compte n'est pas administrateur.";
+              erreurEl.hidden = false;
+            }
+          }
+        });
+      } else {
+        document.getElementById('vue-portail').hidden = false;
+        document.getElementById('vue-publique').hidden = true;
+      }
+    }
+
+    document.getElementById('btn-entrer').addEventListener('click', () => {
+      document.getElementById('vue-portail').hidden = true;
+      document.getElementById('vue-publique').hidden = false;
+    });
+
+    document.getElementById('form-login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      const erreurEl = document.getElementById('login-erreur');
+      erreurEl.hidden = true;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch {
+        erreurEl.textContent = "Identifiants incorrects ou accès refusé.";
+        erreurEl.hidden = false;
+      }
+    });
+
+    document.getElementById('btn-deconnexion').addEventListener('click', () => signOut(auth));
+
+    function appliquerTextes() {
+      document.getElementById('nom-college').textContent = state.college;
+      document.getElementById('ville-college').textContent = state.ville;
+      document.getElementById('titre-principal').textContent = state.titre;
+      document.getElementById('message-info').textContent = state.info;
+    }
+
+    function afficherAlertes() {
+      const zone = document.getElementById('zone-alertes');
+      zone.innerHTML = '';
+      state.alertes.forEach((texte) => {
+        const div = document.createElement('div');
+        div.className = 'info';
+        div.innerHTML = `<p>${escapeHTML(texte)}</p>`;
+        zone.appendChild(div);
+      });
+    }
+
+    function afficherChampsFormulaire() {
+      const conteneur = document.getElementById('conteneur-champs');
+      conteneur.innerHTML = '';
+      state.champs.forEach(champ => {
+        const div = document.createElement('div');
+        div.className = 'champ';
+        const label = document.createElement('label');
+        label.setAttribute('for', `champ-${champ.id}`);
+        label.textContent = champ.label + (champ.required ? ' *' : '');
+        div.appendChild(label);
+
+        let input;
+        if (champ.type === 'textarea') {
+          input = document.createElement('textarea');
+          input.rows = 3;
+        } else if (champ.type === 'select') {
+          input = document.createElement('select');
+          (champ.options || []).forEach(opt => {
+            const option = document.createElement('option');
+            option.value = opt;
+            option.textContent = opt;
+            input.appendChild(option);
+          });
+        } else {
+          input = document.createElement('input');
+          input.type = 'text';
+        }
+        input.id = `champ-${champ.id}`;
+        input.name = champ.id;
+        if (champ.required) input.required = true;
+        div.appendChild(input);
+        conteneur.appendChild(div);
+      });
+    }
+
+    document.getElementById('form-ticket').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const numero = Math.floor(1000 + Math.random() * 9000);
+      const reference = `REF-21-${numero}`;
+      const donnees = {};
+      state.champs.forEach(champ => {
+        const el = document.getElementById(`champ-${champ.id}`);
+        donnees[champ.label] = el ? el.value : '';
+      });
+      const dateStr = new Date().toLocaleString('fr-FR');
+
+      try {
+        await addDoc(collection(db, "tickets"), {
+          reference, date: dateStr, details: donnees, createdAt: new Date()
+        });
+      } catch (err) {
+        console.error("Erreur Firestore:", err);
+      }
+
+      let contenu = `=========================================\n`;
+      contenu += `TICKET D'ASSISTANCE TECHNIQUE\n`;
+      contenu += `Code de référence : ${reference}\n`;
+      contenu += `Date : ${dateStr}\n`;
+      contenu += `=========================================\n\n`;
+      state.champs.forEach(champ => {
+        contenu += `${champ.label} : ${donnees[champ.label]}\n`;
+      });
+      contenu += `\n-----------------------------------------\n`;
+      contenu += `Revenez dans moins de 3h00.\n`;
+
+      const blob = new Blob([contenu], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${reference}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      document.getElementById('form-ticket').hidden = true;
+      document.getElementById('resultat-ticket').hidden = false;
+      document.getElementById('affichage-ref').textContent = reference;
+    });
+
+    document.getElementById('btn-nouveau-ticket').addEventListener('click', () => {
+      document.getElementById('form-ticket').reset();
+      document.getElementById('form-ticket').hidden = false;
+      document.getElementById('resultat-ticket').hidden = true;
+    });
+
+    async function chargerTicketsAdmin() {
+      const tbody = document.getElementById('tbody-tickets');
+      tbody.innerHTML = '<tr><td colspan="4">Chargement...</td></tr>';
+      try {
+        const querySnapshot = await getDocs(collection(db, "tickets"));
+        if (querySnapshot.empty) {
+          tbody.innerHTML = '<tr><td colspan="4">Aucun ticket pour le moment.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = '';
+        querySnapshot.forEach((docSnap) => {
+          const t = docSnap.data();
+          const tr = document.createElement('tr');
+          const resume = Object.entries(t.details || {})
+            .map(([k, v]) => `<strong>${escapeHTML(k)}:</strong> ${escapeHTML(v)}`).join('<br>');
+          tr.innerHTML = `
+            <td><strong>${escapeHTML(t.reference)}</strong></td>
+            <td>${escapeHTML(t.date)}</td>
+            <td>${resume}</td>
+            <td><button class="btn secondaire">Clôturer</button></td>
+          `;
+          tr.querySelector('button').addEventListener('click', async () => {
+            await deleteDoc(doc(db, "tickets", docSnap.id));
+            chargerTicketsAdmin();
+          });
+          tbody.appendChild(tr);
+        });
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="4">Erreur de chargement.</td></tr>';
+      }
+    }
+
+    document.getElementById('btn-ajouter-alerte').addEventListener('click', async () => {
+      const input = document.getElementById('input-alerte');
+      if (input.value.trim()) {
+        state.alertes.push(input.value.trim());
+        input.value = '';
+        await sauvegarderConfig();
+        afficherAlertes();
+        alert('Message d\'alerte publié.');
+      }
+    });
+
+    function appliquerCSS(css) {
+      let styleTag = document.getElementById('custom-css');
+      if (!styleTag) {
+        styleTag = document.createElement('style');
+        styleTag.id = 'custom-css';
+        document.head.appendChild(styleTag);
+      }
+      styleTag.textContent = css;
+    }
+
+    document.getElementById('btn-appliquer-css').addEventListener('click', async () => {
+      const css = document.getElementById('input-css').value;
+      state.cssPerso = css;
+      appliquerCSS(css);
+      await sauvegarderConfig();
+      alert('Style CSS appliqué.');
+    });
+
+    document.getElementById('btn-save-identite').addEventListener('click', async () => {
+      state.college = document.getElementById('admin-college').value;
+      state.ville = document.getElementById('admin-ville').value;
+      state.titre = document.getElementById('admin-titre').value;
+      state.info = document.getElementById('admin-info').value;
+      await sauvegarderConfig();
+      appliquerTextes();
+      alert('Textes mis à jour.');
+    });
+
+    document.getElementById('nouveau-champ-type').addEventListener('change', (e) => {
+      document.getElementById('wrapper-options-select').hidden = e.target.value !== 'select';
+    });
+
+    document.getElementById('btn-ajouter-champ').addEventListener('click', async () => {
+      const label = document.getElementById('nouveau-champ-nom').value.trim();
+      const type = document.getElementById('nouveau-champ-type').value;
+      const optionsBrutes = document.getElementById('nouveau-champ-options').value;
+      if (!label) return alert('Veuillez indiquer un nom de champ.');
+      const id = 'champ_' + Date.now();
+      const nouveau = { id, label, type, required: true };
+      if (type === 'select') {
+        nouveau.options = optionsBrutes.split(',').map(s => s.trim()).filter(Boolean);
+        if (nouveau.options.length === 0) nouveau.options = ['Option 1'];
+      }
+      state.champs.push(nouveau);
+      document.getElementById('nouveau-champ-nom').value = '';
+      document.getElementById('nouveau-champ-options').value = '';
+      await sauvegarderConfig();
+      afficherListeChampsAdmin();
+      afficherChampsFormulaire();
+    });
+
+    function afficherListeChampsAdmin() {
+      const conteneur = document.getElementById('liste-champs-admin');
+      conteneur.innerHTML = '';
+      state.champs.forEach((champ, index) => {
+        const div = document.createElement('div');
+        div.className = 'item-champ';
+        div.innerHTML = `
+          <span><strong>${escapeHTML(champ.label)}</strong> (${champ.type})</span>
+          <button class="btn secondaire">Supprimer</button>
+        `;
+        div.querySelector('button').addEventListener('click', async () => {
+          if (state.champs.length <= 1) return alert('Il doit rester au moins un champ.');
+          state.champs.splice(index, 1);
+          await sauvegarderConfig();
+          afficherListeChampsAdmin();
+          afficherChampsFormulaire();
+        });
+        conteneur.appendChild(div);
+      });
+    }
+
+    document.getElementById('btn-retour-public').addEventListener('click', () => {
+      history.pushState({}, '', '/');
+      verifierRoute();
+    });
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    init();
+  </script>
+</body>
+</html>
