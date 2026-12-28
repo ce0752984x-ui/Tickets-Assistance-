@@ -75,7 +75,7 @@
     .filtres input, .filtres select { margin-bottom: 0; width: auto; flex: 1 1 12rem; }
     .ref-lien { color: var(--bleu); font-weight: 700; text-decoration: underline; cursor: pointer; }
     .commentaire-item { background: var(--gris); border-left: 3px solid var(--bleu); padding: .5rem .75rem; margin-bottom: .5rem; font-size: .95rem; }
-    .msg-actions { display: flex; gap: .35rem; margin-left: .5rem; }
+    .suivi-item { background: #eef3ff; border-left: 3px solid var(--info); padding: .5rem .75rem; margin-bottom: .5rem; font-size: .95rem; }
 
     @media (max-width: 900px) {
       main { padding: 1.5rem 1rem; }
@@ -91,7 +91,6 @@
       .btn { width: 100%; text-align: center; }
       .btn.petit, .item-champ .btn, .volet-nav button { width: auto; }
       .centre-portail { padding: 1rem .5rem; }
-      .msg-actions { flex-direction: column; margin-left: 0; margin-top: .5rem; }
     }
   </style>
 </head>
@@ -106,27 +105,23 @@
   </header>
 
   <main>
-    <!-- ================= 1. PORTAIL D'ACCUEIL ================= -->
+    <!-- 1. PORTAIL -->
     <section id="vue-portail">
       <div class="centre-portail">
         <h1 id="titre-portail">Accès à la plateforme</h1>
-        <div class="info">
-          <p id="info-portail">Bienvenue sur la plateforme d'assistance technique du collège.</p>
-        </div>
+        <div class="info"><p id="info-portail"></p></div>
         <div id="alertes-portail"></div>
-
         <div class="grille-2" style="max-width: 48rem; margin: 1.5rem auto;">
           <article class="carte">
             <span class="badge">Nouveau</span>
             <h2>Créer un ticket</h2>
-            <p>Signaler un problème technique (ordinateur, réseau, vidéoprojecteur...).</p>
+            <p>Signaler un problème technique.</p>
             <button class="btn" id="btn-aller-creer">Je souhaite créer un ticket</button>
           </article>
-
           <article class="carte">
             <span class="badge">Suivi</span>
             <h2>Accéder à mon ticket</h2>
-            <p>Retrouver un ticket existant grâce à son code de référence.</p>
+            <p>Retrouver un ticket avec son code de référence.</p>
             <div class="champ">
               <label for="portail-ref">Code de référence (ex : REF-21-1234)</label>
               <input type="text" id="portail-ref" placeholder="REF-21-XXXX">
@@ -137,7 +132,7 @@
       </div>
     </section>
 
-    <!-- ================= 2. FORMULAIRE PUBLIC ================= -->
+    <!-- 2. FORMULAIRE PUBLIC -->
     <section id="vue-publique" hidden>
       <div class="nav-admin">
         <h1 id="titre-principal">Assistance technique</h1>
@@ -150,14 +145,12 @@
         <span class="badge">Formulaire</span>
         <h2>Créer un ticket d'assistance</h2>
         <div id="aucun-champ-msg" class="info" hidden>
-          <p>Aucun champ n'est configuré pour le moment. Contactez la direction.</p>
+          <p>Aucun champ n'est configuré pour le moment.</p>
         </div>
-
         <form id="form-ticket">
           <div id="conteneur-champs"></div>
           <button type="submit" class="btn" id="btn-submit-ticket">Créer le ticket</button>
         </form>
-
         <div id="resultat-ticket" hidden>
           <div class="code-box">
             Ticket créé avec succès.<br>
@@ -173,7 +166,7 @@
       </article>
     </section>
 
-    <!-- ================= 3. PAGE SUIVI PAR RÉFÉRENCE (/ref/REF-21-XXXX) ================= -->
+    <!-- 3. SUIVI PAR REF -->
     <section id="vue-ref" hidden>
       <div class="nav-admin">
         <h1>Suivi du ticket</h1>
@@ -182,24 +175,18 @@
       <div id="ref-contenu"></div>
     </section>
 
-    <!-- ================= 4. VUE ADMIN (/admin) ================= -->
+    <!-- 4. ADMIN -->
     <section id="vue-admin" hidden>
       <div id="admin-login">
         <h1>Connexion Direction</h1>
-        <div class="info"><p>Cet espace est réservé aux membres de la direction.</p></div>
+        <div class="info"><p>Espace réservé à la direction.</p></div>
         <article class="carte" style="max-width: 30rem;">
           <span class="badge">Authentification</span>
           <h2>Connexion</h2>
           <p id="login-erreur" class="erreur-msg" hidden></p>
           <form id="form-login">
-            <div class="champ">
-              <label for="login-email">Adresse e-mail</label>
-              <input type="email" id="login-email" required>
-            </div>
-            <div class="champ">
-              <label for="login-password">Mot de passe</label>
-              <input type="password" id="login-password" required>
-            </div>
+            <div class="champ"><label for="login-email">Adresse e-mail</label><input type="email" id="login-email" required></div>
+            <div class="champ"><label for="login-password">Mot de passe</label><input type="password" id="login-password" required></div>
             <button type="submit" class="btn">Se connecter</button>
           </form>
         </article>
@@ -214,7 +201,6 @@
           </div>
         </div>
 
-        <!-- VOLET DE NAVIGATION PAR CATÉGORIES -->
         <nav class="volet-nav" aria-label="Navigation administration">
           <button data-vue="admin-suivis" class="actif">Suivis</button>
           <button data-vue="admin-tickets">Tous les tickets</button>
@@ -225,7 +211,7 @@
           <button data-vue="admin-io">Import / Export</button>
         </nav>
 
-        <!-- SOUS-VUE : SUIVIS (déroulant) -->
+        <!-- SUIVIS -->
         <div id="admin-suivis" class="sous-vue">
           <article class="carte">
             <span class="badge">Suivi</span>
@@ -256,13 +242,13 @@
           </article>
         </div>
 
-        <!-- SOUS-VUE : TOUS LES TICKETS -->
+        <!-- TOUS LES TICKETS -->
         <div id="admin-tickets" class="sous-vue" hidden>
           <article class="carte">
             <span class="badge">Suivi</span>
             <h2>Gestion de tous les tickets</h2>
             <div class="filtres">
-              <input type="text" id="filtre-ticket-texte" placeholder="Rechercher (réf, nom, classe...)">
+              <input type="text" id="filtre-ticket-texte" placeholder="Rechercher...">
               <select id="filtre-ticket-statut">
                 <option value="">Tous les statuts</option>
                 <option value="Nouveau">Nouveau</option>
@@ -282,55 +268,44 @@
             </div>
             <table>
               <thead>
-                <tr>
-                  <th>Référence</th><th>Date</th><th>Statut</th><th>Priorité</th><th>Résumé</th><th>Actions</th>
-                </tr>
+                <tr><th>Référence</th><th>Date</th><th>Statut</th><th>Priorité</th><th>Résumé</th><th>Actions</th></tr>
               </thead>
               <tbody id="tbody-tickets"><tr><td colspan="6">Chargement...</td></tr></tbody>
             </table>
           </article>
         </div>
 
-        <!-- SOUS-VUE : COMMUNICATION -->
+        <!-- COMMUNICATION -->
         <div id="admin-communication" class="sous-vue" hidden>
           <article class="carte">
             <span class="badge">Communication</span>
             <h2>Messages d'information & alertes</h2>
-            <p>Ajoutez des messages d'information (avec niveau, date d'expiration, actions).</p>
             <div class="grille-2">
-              <div class="champ">
-                <label for="input-alerte">Texte du message</label>
-                <input type="text" id="input-alerte" placeholder="Ex : Maintenance ce soir à 18h">
-              </div>
+              <div class="champ"><label for="input-alerte">Texte</label><input type="text" id="input-alerte"></div>
               <div class="champ">
                 <label for="input-alerte-niveau">Niveau</label>
                 <select id="input-alerte-niveau">
                   <option value="info">Information</option>
                   <option value="important">Important</option>
-                  <option value="urgent">Urgent (rouge)</option>
+                  <option value="urgent">Urgent</option>
                 </select>
               </div>
             </div>
-            <div class="champ">
-              <label for="input-alerte-expire">Date d'expiration (optionnel)</label>
-              <input type="datetime-local" id="input-alerte-expire">
-            </div>
-            <button class="btn" id="btn-ajouter-alerte">Publier le message</button>
-
+            <div class="champ"><label for="input-alerte-expire">Expiration (optionnel)</label><input type="datetime-local" id="input-alerte-expire"></div>
+            <button class="btn" id="btn-ajouter-alerte">Publier</button>
             <div class="admin-section">
               <h2>Messages publiés</h2>
               <div id="liste-alertes-admin"></div>
             </div>
-
             <div class="admin-section">
-              <h2>Feuille de style personnalisée (Style.css)</h2>
-              <textarea id="input-css" rows="3" placeholder="Ex : h1 { color: #000091; }"></textarea>
-              <button class="btn secondaire" id="btn-appliquer-css">Appliquer le style CSS</button>
+              <h2>Style CSS personnalisé</h2>
+              <textarea id="input-css" rows="3"></textarea>
+              <button class="btn secondaire" id="btn-appliquer-css">Appliquer</button>
             </div>
           </article>
         </div>
 
-        <!-- SOUS-VUE : CONFIGURATION A-Z -->
+        <!-- CONFIGURATION -->
         <div id="admin-config" class="sous-vue" hidden>
           <article class="carte">
             <span class="badge">Configuration</span>
@@ -340,18 +315,17 @@
               <div class="champ"><label for="admin-ville">Ville</label><input type="text" id="admin-ville"></div>
             </div>
             <div class="champ"><label for="admin-titre">Titre principal</label><input type="text" id="admin-titre"></div>
-            <div class="champ"><label for="admin-info">Message d'information (bulle bleue)</label><input type="text" id="admin-info"></div>
-            <div class="champ"><label for="admin-titre-portail">Titre du portail d'accueil</label><input type="text" id="admin-titre-portail"></div>
+            <div class="champ"><label for="admin-info">Message d'information</label><input type="text" id="admin-info"></div>
+            <div class="champ"><label for="admin-titre-portail">Titre du portail</label><input type="text" id="admin-titre-portail"></div>
             <div class="champ"><label for="admin-info-portail">Message du portail</label><input type="text" id="admin-info-portail"></div>
             <button class="btn" id="btn-save-identite">Enregistrer les textes</button>
 
             <div class="admin-section">
-              <h2>Champs du formulaire de ticket</h2>
-              <p>Vous pouvez supprimer tous les champs pour repartir à zéro.</p>
+              <h2>Champs du formulaire</h2>
               <div class="grille-2">
-                <div class="champ"><label for="nouveau-champ-nom">Nom du champ</label><input type="text" id="nouveau-champ-nom" placeholder="Ex : Salle de classe"></div>
+                <div class="champ"><label for="nouveau-champ-nom">Nom</label><input type="text" id="nouveau-champ-nom"></div>
                 <div class="champ">
-                  <label for="nouveau-champ-type">Type de champ</label>
+                  <label for="nouveau-champ-type">Type</label>
                   <select id="nouveau-champ-type">
                     <option value="text">Texte court</option>
                     <option value="textarea">Texte long</option>
@@ -360,8 +334,8 @@
                 </div>
               </div>
               <div class="champ" id="wrapper-options-select" hidden>
-                <label for="nouveau-champ-options">Options (séparées par des virgules)</label>
-                <input type="text" id="nouveau-champ-options" placeholder="Ex: Ordinateur, Vidéoprojecteur">
+                <label for="nouveau-champ-options">Options (virgules)</label>
+                <input type="text" id="nouveau-champ-options">
               </div>
               <div style="display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem;">
                 <button class="btn secondaire" id="btn-ajouter-champ">Ajouter ce champ</button>
@@ -372,7 +346,7 @@
           </article>
         </div>
 
-        <!-- SOUS-VUE : STATISTIQUES -->
+        <!-- STATS -->
         <div id="admin-stats" class="sous-vue" hidden>
           <article class="carte">
             <span class="badge">Tableau de bord</span>
@@ -381,7 +355,7 @@
           </article>
         </div>
 
-        <!-- SOUS-VUE : JOURNAL -->
+        <!-- LOGS -->
         <div id="admin-logs" class="sous-vue" hidden>
           <article class="carte">
             <span class="badge">Historique</span>
@@ -390,20 +364,19 @@
           </article>
         </div>
 
-        <!-- SOUS-VUE : IMPORT / EXPORT -->
+        <!-- IO -->
         <div id="admin-io" class="sous-vue" hidden>
           <article class="carte">
             <span class="badge">Données</span>
-            <h2>Export / Import de la configuration</h2>
+            <h2>Export / Import</h2>
             <button class="btn" id="btn-export-json">Exporter la config (JSON)</button>
             <div class="admin-section">
-              <h2>Importer une configuration</h2>
-              <textarea id="input-import-json" rows="4" placeholder="Collez ici le JSON exporté"></textarea>
+              <h2>Importer</h2>
+              <textarea id="input-import-json" rows="4"></textarea>
               <button class="btn secondaire" id="btn-import-json">Importer</button>
             </div>
           </article>
         </div>
-
       </div>
     </section>
   </main>
@@ -433,26 +406,19 @@
     const db = getFirestore(app);
 
     const state = {
-      college: "Collège Jean Jaurès",
-      ville: "Ville",
-      titre: "Assistance technique",
+      college: "Collège Jean Jaurès", ville: "Ville", titre: "Assistance technique",
       titrePortail: "Accès à la plateforme",
       infoPortail: "Bienvenue sur la plateforme d'assistance technique du collège.",
       info: "Remplissez le formulaire ci-dessous pour créer un ticket.",
-      alertes: [],       // { texte, niveau, expire, date }
-      cssPerso: "",
-      champs: [],        // repart à 0 si supprimé
-      logs: []
+      alertes: [], cssPerso: "", champs: [], logs: []
     };
 
-    // ---------- LOGS ----------
     function logAction(message) {
       state.logs.unshift({ date: new Date().toLocaleString('fr-FR'), message });
       if (state.logs.length > 100) state.logs.pop();
       sauvegarderConfig();
     }
 
-    // ---------- CONFIG ----------
     async function chargerConfig() {
       try {
         const snap = await getDoc(doc(db, "config", "site"));
@@ -463,14 +429,9 @@
           if (!Array.isArray(state.alertes)) state.alertes = [];
           if (!Array.isArray(state.logs)) state.logs = [];
         }
-      } catch (e) {
-        console.warn("Config non chargée :", e);
-      }
-      appliquerTextes();
-      afficherAlertesPubliques();
-      afficherChampsFormulaire();
-      afficherListeChampsAdmin();
-      afficherAlertesAdmin();
+      } catch (e) { console.warn(e); }
+      appliquerTextes(); afficherAlertesPubliques(); afficherChampsFormulaire();
+      afficherListeChampsAdmin(); afficherAlertesAdmin();
       if (state.cssPerso) appliquerCSS(state.cssPerso);
     }
 
@@ -485,7 +446,6 @@
       } catch (e) { console.error(e); }
     }
 
-    // ---------- TEXTES ----------
     function appliquerTextes() {
       document.getElementById('nom-college').textContent = state.college;
       document.getElementById('ville-college').textContent = state.ville;
@@ -495,22 +455,17 @@
       document.getElementById('info-portail').textContent = state.infoPortail;
     }
 
-    // ---------- ALERTES PUBLIQUES ----------
     function afficherAlertesPubliques() {
-      const zones = [
-        document.getElementById('zone-alertes'),
-        document.getElementById('alertes-portail')
-      ].filter(Boolean);
+      const zones = [document.getElementById('zone-alertes'), document.getElementById('alertes-portail')].filter(Boolean);
       const maintenant = new Date();
-
       zones.forEach(zone => {
         zone.innerHTML = '';
-        state.alertes.forEach((a, idx) => {
+        state.alertes.forEach(a => {
           if (a.expire && new Date(a.expire) < maintenant) return;
           const div = document.createElement('div');
           div.className = 'info' + (a.niveau === 'urgent' ? ' urgent' : '');
-          div.innerHTML = `<p><strong>${escapeHTML(a.niveau === 'urgent' ? 'URGENT : ' : a.niveau === 'important' ? 'IMPORTANT : ' : '')}</strong>${escapeHTML(a.texte)}
-            <span style="display:block; font-size:.8rem; color:#555;">Publié le ${escapeHTML(a.date || '')}</span></p>`;
+          div.innerHTML = `<p><strong>${a.niveau === 'urgent' ? 'URGENT : ' : a.niveau === 'important' ? 'IMPORTANT : ' : ''}</strong>${escapeHTML(a.texte)}
+            <span style="display:block;font-size:.8rem;color:#555;">Publié le ${escapeHTML(a.date || '')}</span></p>`;
           zone.appendChild(div);
         });
       });
@@ -519,104 +474,73 @@
     function afficherAlertesAdmin() {
       const el = document.getElementById('liste-alertes-admin');
       if (!el) return;
-      if (state.alertes.length === 0) {
-        el.innerHTML = '<p>Aucun message publié.</p>';
-        return;
-      }
+      if (!state.alertes.length) { el.innerHTML = '<p>Aucun message.</p>'; return; }
       el.innerHTML = '';
       state.alertes.forEach((a, idx) => {
         const div = document.createElement('div');
         div.className = 'item-champ';
-        div.innerHTML = `
-          <span><strong>[${escapeHTML(a.niveau)}]</strong> ${escapeHTML(a.texte)} <small>(${escapeHTML(a.date || '')})</small></span>
-          <button class="btn danger petit">Supprimer</button>
-        `;
+        div.innerHTML = `<span><strong>[${escapeHTML(a.niveau)}]</strong> ${escapeHTML(a.texte)}</span><button class="btn danger petit">Supprimer</button>`;
         div.querySelector('button').addEventListener('click', async () => {
-          state.alertes.splice(idx, 1);
-          await sauvegarderConfig();
-          afficherAlertesAdmin();
-          afficherAlertesPubliques();
+          state.alertes.splice(idx, 1); await sauvegarderConfig();
+          afficherAlertesAdmin(); afficherAlertesPubliques();
         });
         el.appendChild(div);
       });
     }
 
-    // ---------- FORMULAIRE PUBLIC ----------
     function afficherChampsFormulaire() {
       const conteneur = document.getElementById('conteneur-champs');
       const msgVide = document.getElementById('aucun-champ-msg');
       const btnSubmit = document.getElementById('btn-submit-ticket');
       conteneur.innerHTML = '';
-
-      if (state.champs.length === 0) {
-        msgVide.hidden = false;
-        btnSubmit.hidden = true;
-        return;
-      }
-      msgVide.hidden = true;
-      btnSubmit.hidden = false;
-
+      if (!state.champs.length) { msgVide.hidden = false; btnSubmit.hidden = true; return; }
+      msgVide.hidden = true; btnSubmit.hidden = false;
       state.champs.forEach(champ => {
-        const div = document.createElement('div');
-        div.className = 'champ';
+        const div = document.createElement('div'); div.className = 'champ';
         const label = document.createElement('label');
         label.setAttribute('for', `champ-${champ.id}`);
         label.textContent = champ.label + (champ.required ? ' *' : '');
         div.appendChild(label);
-
         let input;
-        if (champ.type === 'textarea') {
-          input = document.createElement('textarea'); input.rows = 3;
-        } else if (champ.type === 'select') {
+        if (champ.type === 'textarea') { input = document.createElement('textarea'); input.rows = 3; }
+        else if (champ.type === 'select') {
           input = document.createElement('select');
           (champ.options || []).forEach(opt => {
-            const option = document.createElement('option');
-            option.value = opt; option.textContent = opt;
-            input.appendChild(option);
+            const o = document.createElement('option'); o.value = opt; o.textContent = opt; input.appendChild(o);
           });
-        } else {
-          input = document.createElement('input'); input.type = 'text';
-        }
+        } else { input = document.createElement('input'); input.type = 'text'; }
         input.id = `champ-${champ.id}`;
         if (champ.required) input.required = true;
-        div.appendChild(input);
-        conteneur.appendChild(div);
+        div.appendChild(input); conteneur.appendChild(div);
       });
     }
 
-    // ---------- TICKETS ----------
     document.getElementById('form-ticket').addEventListener('submit', async function(e) {
       e.preventDefault();
-      if (state.champs.length === 0) return;
-
-      const numero = Math.floor(1000 + Math.random() * 9000);
-      const reference = `REF-21-${numero}`;
+      if (!state.champs.length) return;
+      const reference = `REF-21-${Math.floor(1000 + Math.random() * 9000)}`;
       const donnees = {};
-      state.champs.forEach(champ => {
-        const el = document.getElementById(`champ-${champ.id}`);
-        donnees[champ.label] = el ? el.value : '';
+      state.champs.forEach(c => {
+        const el = document.getElementById(`champ-${c.id}`);
+        donnees[c.label] = el ? el.value : '';
       });
       const dateStr = new Date().toLocaleString('fr-FR');
-
       try {
         await addDoc(collection(db, "tickets"), {
           reference, date: dateStr, details: donnees,
-          statut: "Nouveau", priorite: "Normale", commentaires: [],
+          statut: "Nouveau", priorite: "Normale", commentaires: [], suivis: [],
+          dossier: { technicien: "", diagnostic: "", solution: "", dateIntervention: "" },
           createdAt: serverTimestamp()
         });
       } catch (err) { console.error(err); }
 
-      // Téléchargement TXT
       let contenu = `=========================================\nTICKET D'ASSISTANCE TECHNIQUE\nCode : ${reference}\nDate : ${dateStr}\n=========================================\n\n`;
-      state.champs.forEach(champ => contenu += `${champ.label} : ${donnees[champ.label]}\n`);
+      state.champs.forEach(c => contenu += `${c.label} : ${donnees[c.label]}\n`);
       contenu += `\nRevenez dans moins de 3h00.\n`;
-
       const blob = new Blob([contenu], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = `${reference}.txt`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      const a = document.createElement('a'); a.href = url; a.download = `${reference}.txt`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
 
       document.getElementById('form-ticket').hidden = true;
       document.getElementById('resultat-ticket').hidden = false;
@@ -631,46 +555,199 @@
     });
 
     document.getElementById('btn-voir-mon-ticket').addEventListener('click', function() {
-      const ref = this.dataset.ref;
-      history.pushState({}, '', `/ref/${ref}`);
-      verifierRoute();
+      history.pushState({}, '', `/ref/${this.dataset.ref}`); verifierRoute();
     });
 
-    // ---------- VUE SUIVI PAR REF (/ref/REF-21-XXXX) ----------
+    // ---------- VUE REF AVEC GESTION ADMIN COMPLÈTE ----------
     async function afficherVueRef(ref) {
       const conteneur = document.getElementById('ref-contenu');
       conteneur.innerHTML = '<p>Recherche du ticket...</p>';
 
+      const user = auth.currentUser;
+      const estAdmin = user && user.uid === ADMIN_UID;
+
       try {
         const snap = await getDocs(query(collection(db, "tickets"), where("reference", "==", ref)));
         if (snap.empty) {
-          conteneur.innerHTML = `<div class="info"><p>Aucun ticket trouvé pour la référence <strong>${escapeHTML(ref)}</strong>.</p></div>`;
+          conteneur.innerHTML = `<div class="info"><p>Aucun ticket trouvé pour <strong>${escapeHTML(ref)}</strong>.</p></div>`;
           return;
         }
         const docSnap = snap.docs[0];
+        const ticketId = docSnap.id;
         const t = docSnap.data();
+
         const details = Object.entries(t.details || {})
           .map(([k, v]) => `<li><strong>${escapeHTML(k)} :</strong> ${escapeHTML(v)}</li>`).join('');
-        const coms = (t.commentaires || []).map(c => `<div class="commentaire-item"><strong>${escapeHTML(c.auteur || 'Direction')}</strong> — <small>${escapeHTML(c.date)}</small><br>${escapeHTML(c.texte)}</div>`).join('') || '<p>Aucun commentaire.</p>';
 
-        conteneur.innerHTML = `
+        const suivis = (t.suivis || []).map(s =>
+          `<div class="suivi-item"><strong>${escapeHTML(s.auteur || 'Direction')}</strong> — <small>${escapeHTML(s.date)}</small><br>${escapeHTML(s.texte)}</div>`
+        ).join('') || '<p>Aucun suivi ajouté.</p>';
+
+        const coms = (t.commentaires || []).map(c =>
+          `<div class="commentaire-item"><strong>${escapeHTML(c.auteur || 'Direction')}</strong> — <small>${escapeHTML(c.date)}</small><br>${escapeHTML(c.texte)}</div>`
+        ).join('') || '<p>Aucun commentaire.</p>';
+
+        let html = `
           <article class="carte">
             <span class="badge">${escapeHTML(t.statut || 'Nouveau')}</span>
             <h2>Ticket ${escapeHTML(t.reference)}</h2>
             <p><strong>Date :</strong> ${escapeHTML(t.date)} | <strong>Priorité :</strong> ${escapeHTML(t.priorite || 'Normale')}</p>
+            <h3>Demande initiale</h3>
             <ul style="margin: .75rem 0 .75rem 1.25rem;">${details}</ul>
+            <div class="admin-section">
+              <h3>Suivis / Interventions</h3>
+              ${suivis}
+            </div>
             <div class="admin-section">
               <h3>Commentaires</h3>
               ${coms}
             </div>
           </article>
         `;
+
+        if (estAdmin) {
+          const d = t.dossier || {};
+          html += `
+            <article class="carte">
+              <span class="badge">Administration</span>
+              <h2>Gérer le ticket & compléter le dossier d'assistance</h2>
+
+              <div class="grille-2">
+                <div class="champ">
+                  <label for="admin-ticket-statut">Statut</label>
+                  <select id="admin-ticket-statut">
+                    ${['Nouveau','En cours','En attente','Résolu','Clôturé'].map(s =>
+                      `<option value="${s}" ${ (t.statut||'Nouveau')===s ? 'selected' : '' }>${s}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="champ">
+                  <label for="admin-ticket-priorite">Priorité</label>
+                  <select id="admin-ticket-priorite">
+                    ${['Basse','Normale','Haute','Urgente'].map(p =>
+                      `<option value="${p}" ${ (t.priorite||'Normale')===p ? 'selected' : '' }>${p}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <button class="btn secondaire" id="btn-maj-statut">Mettre à jour statut & priorité</button>
+
+              <div class="admin-section">
+                <h3>Ajouter un suivi / commentaire</h3>
+                <div class="champ">
+                  <label for="admin-suivi-texte">Texte du suivi</label>
+                  <textarea id="admin-suivi-texte" rows="2" placeholder="Ex : Remplacement du câble réseau effectué."></textarea>
+                </div>
+                <div class="champ">
+                  <label for="admin-suivi-type">Type</label>
+                  <select id="admin-suivi-type">
+                    <option value="suivi">Suivi / Intervention</option>
+                    <option value="commentaire">Commentaire</option>
+                  </select>
+                </div>
+                <button class="btn" id="btn-ajouter-suivi">Ajouter le suivi</button>
+              </div>
+
+              <div class="admin-section">
+                <h3>Compléter le dossier d'assistance</h3>
+                <div class="grille-2">
+                  <div class="champ">
+                    <label for="dossier-technicien">Technicien / Référent</label>
+                    <input type="text" id="dossier-technicien" value="${escapeHTML(d.technicien || '')}">
+                  </div>
+                  <div class="champ">
+                    <label for="dossier-date">Date d'intervention</label>
+                    <input type="text" id="dossier-date" value="${escapeHTML(d.dateIntervention || '')}" placeholder="Ex : 12/05/2025 à 14h00">
+                  </div>
+                </div>
+                <div class="champ">
+                  <label for="dossier-diagnostic">Diagnostic</label>
+                  <textarea id="dossier-diagnostic" rows="2">${escapeHTML(d.diagnostic || '')}</textarea>
+                </div>
+                <div class="champ">
+                  <label for="dossier-solution">Solution appliquée</label>
+                  <textarea id="dossier-solution" rows="2">${escapeHTML(d.solution || '')}</textarea>
+                </div>
+                <button class="btn" id="btn-save-dossier">Enregistrer le dossier d'assistance</button>
+              </div>
+
+              <div class="admin-section" style="display:flex; gap:.5rem; flex-wrap:wrap;">
+                <button class="btn secondaire" id="btn-telecharger-dossier">Télécharger le dossier complet</button>
+                <button class="btn danger" id="btn-supprimer-ticket">Supprimer le ticket</button>
+              </div>
+            </article>
+          `;
+        }
+
+        conteneur.innerHTML = html;
+
+        if (estAdmin) {
+          // Mettre à jour statut/priorité
+          document.getElementById('btn-maj-statut').addEventListener('click', async () => {
+            const statut = document.getElementById('admin-ticket-statut').value;
+            const priorite = document.getElementById('admin-ticket-priorite').value;
+            await updateDoc(doc(db, "tickets", ticketId), { statut, priorite });
+            logAction(`Ticket ${ref} : statut=${statut}, priorité=${priorite}`);
+            afficherVueRef(ref);
+          });
+
+          // Ajouter suivi ou commentaire
+          document.getElementById('btn-ajouter-suivi').addEventListener('click', async () => {
+            const texte = document.getElementById('admin-suivi-texte').value.trim();
+            const type = document.getElementById('admin-suivi-type').value;
+            if (!texte) return alert('Texte vide.');
+            const item = { auteur: 'Direction', date: new Date().toLocaleString('fr-FR'), texte };
+            if (type === 'suivi') {
+              const arr = t.suivis || []; arr.push(item);
+              await updateDoc(doc(db, "tickets", ticketId), { suivis: arr });
+            } else {
+              const arr = t.commentaires || []; arr.push(item);
+              await updateDoc(doc(db, "tickets", ticketId), { commentaires: arr });
+            }
+            logAction(`Ticket ${ref} : ${type} ajouté`);
+            afficherVueRef(ref);
+          });
+
+          // Enregistrer dossier
+          document.getElementById('btn-save-dossier').addEventListener('click', async () => {
+            const dossier = {
+              technicien: document.getElementById('dossier-technicien').value,
+              dateIntervention: document.getElementById('dossier-date').value,
+              diagnostic: document.getElementById('dossier-diagnostic').value,
+              solution: document.getElementById('dossier-solution').value
+            };
+            await updateDoc(doc(db, "tickets", ticketId), { dossier });
+            logAction(`Ticket ${ref} : dossier d'assistance mis à jour`);
+            alert('Dossier enregistré.');
+          });
+
+          // Télécharger dossier complet
+          document.getElementById('btn-telecharger-dossier').addEventListener('click', () => {
+            let txt = `DOSSIER D'ASSISTANCE TECHNIQUE\nRéférence : ${t.reference}\nDate : ${t.date}\nStatut : ${t.statut||'Nouveau'} | Priorité : ${t.priorite||'Normale'}\n\n--- Demande ---\n`;
+            Object.entries(t.details || {}).forEach(([k, v]) => txt += `${k} : ${v}\n`);
+            txt += `\n--- Dossier ---\nTechnicien : ${d.technicien || ''}\nDate intervention : ${d.dateIntervention || ''}\nDiagnostic : ${d.diagnostic || ''}\nSolution : ${d.solution || ''}\n`;
+            txt += `\n--- Suivis ---\n`;
+            (t.suivis || []).forEach(s => txt += `[${s.date}] ${s.auteur} : ${s.texte}\n`);
+            txt += `\n--- Commentaires ---\n`;
+            (t.commentaires || []).forEach(c => txt += `[${c.date}] ${c.auteur} : ${c.texte}\n`);
+            const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = `dossier-${t.reference}.txt`;
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+          });
+
+          // Supprimer ticket
+          document.getElementById('btn-supprimer-ticket').addEventListener('click', async () => {
+            if (!confirm('Supprimer définitivement ce ticket ?')) return;
+            await deleteDoc(doc(db, "tickets", ticketId));
+            logAction(`Ticket ${ref} supprimé`);
+            history.pushState({}, '', '/admin'); verifierRoute();
+          });
+        }
       } catch (err) {
+        console.error(err);
         conteneur.innerHTML = '<div class="info"><p>Erreur lors de la recherche.</p></div>';
       }
     }
 
-    // ---------- ROUTEUR ----------
     function verifierRoute() {
       const path = window.location.pathname;
       const estAdmin = path.endsWith('/admin') || window.location.hash === '#admin';
@@ -687,17 +764,8 @@
           const ok = user && user.uid === ADMIN_UID;
           document.getElementById('admin-login').hidden = ok;
           document.getElementById('admin-contenu').hidden = !ok;
-          if (ok) {
-            chargerConfigAdminUI();
-            chargerTicketsAdmin();
-            afficherLogs();
-            calculerStats();
-          } else if (user) {
-            signOut(auth);
-            const err = document.getElementById('login-erreur');
-            err.textContent = "Accès refusé : ce compte n'est pas administrateur.";
-            err.hidden = false;
-          }
+          if (ok) { chargerConfigAdminUI(); chargerTicketsAdmin(); afficherLogs(); calculerStats(); }
+          else if (user) { signOut(auth); const err=document.getElementById('login-erreur'); err.textContent="Accès refusé."; err.hidden=false; }
         });
       } else if (matchRef) {
         document.getElementById('vue-ref').hidden = false;
@@ -707,58 +775,35 @@
       }
     }
 
-    // ---------- NAVIGATION PUBLIQUE ----------
     document.getElementById('btn-aller-creer').addEventListener('click', () => {
       document.getElementById('vue-portail').hidden = true;
       document.getElementById('vue-publique').hidden = false;
     });
-
-    document.getElementById('btn-retour-accueil').addEventListener('click', () => {
-      history.pushState({}, '', '/');
-      verifierRoute();
-    });
-
-    document.getElementById('btn-ref-retour').addEventListener('click', () => {
-      history.pushState({}, '', '/');
-      verifierRoute();
-    });
-
+    document.getElementById('btn-retour-accueil').addEventListener('click', () => { history.pushState({}, '', '/'); verifierRoute(); });
+    document.getElementById('btn-ref-retour').addEventListener('click', () => { history.pushState({}, '', '/'); verifierRoute(); });
     document.getElementById('btn-aller-ref').addEventListener('click', () => {
       const val = document.getElementById('portail-ref').value.trim().toUpperCase();
       if (!val) return alert('Entrez une référence.');
-      history.pushState({}, '', `/ref/${encodeURIComponent(val)}`);
-      verifierRoute();
+      history.pushState({}, '', `/ref/${encodeURIComponent(val)}`); verifierRoute();
     });
 
-    // ---------- AUTH ADMIN ----------
     document.getElementById('form-login').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const email = document.getElementById('login-email').value;
-      const password = document.getElementById('login-password').value;
-      const err = document.getElementById('login-erreur');
-      err.hidden = true;
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-      } catch {
-        err.textContent = "Identifiants incorrects.";
-        err.hidden = false;
-      }
+      const err = document.getElementById('login-erreur'); err.hidden = true;
+      try { await signInWithEmailAndPassword(auth, document.getElementById('login-email').value, document.getElementById('login-password').value); }
+      catch { err.textContent = "Identifiants incorrects."; err.hidden = false; }
     });
-
     document.getElementById('btn-deconnexion').addEventListener('click', () => signOut(auth));
 
-    // ---------- NAVIGATION ADMIN PAR VOLETS ----------
     document.querySelectorAll('.volet-nav button').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.volet-nav button').forEach(b => b.classList.remove('actif'));
         btn.classList.add('actif');
         document.querySelectorAll('.sous-vue').forEach(v => v.hidden = true);
-        const target = document.getElementById(btn.dataset.vue);
-        if (target) target.hidden = false;
+        document.getElementById(btn.dataset.vue).hidden = false;
       });
     });
 
-    // ---------- CHARGEMENT UI ADMIN ----------
     function chargerConfigAdminUI() {
       document.getElementById('admin-college').value = state.college;
       document.getElementById('admin-ville').value = state.ville;
@@ -766,46 +811,31 @@
       document.getElementById('admin-info').value = state.info;
       document.getElementById('admin-titre-portail').value = state.titrePortail;
       document.getElementById('admin-info-portail').value = state.infoPortail;
-      afficherListeChampsAdmin();
-      afficherAlertesAdmin();
+      afficherListeChampsAdmin(); afficherAlertesAdmin();
     }
 
-    // ---------- LISTE CHAMPS ADMIN + SUPPRESSION TOTALE ----------
     function afficherListeChampsAdmin() {
-      const conteneur = document.getElementById('liste-champs-admin');
-      if (!conteneur) return;
-      conteneur.innerHTML = '';
-      if (state.champs.length === 0) {
-        conteneur.innerHTML = '<p><em>Aucun champ configuré (0 champ).</em></p>';
-        return;
-      }
+      const el = document.getElementById('liste-champs-admin'); if (!el) return;
+      el.innerHTML = '';
+      if (!state.champs.length) { el.innerHTML = '<p><em>Aucun champ (0).</em></p>'; return; }
       state.champs.forEach((champ, index) => {
-        const div = document.createElement('div');
-        div.className = 'item-champ';
-        div.innerHTML = `
-          <span><strong>${escapeHTML(champ.label)}</strong> (${champ.type})</span>
-          <button class="btn danger petit">Supprimer</button>
-        `;
+        const div = document.createElement('div'); div.className = 'item-champ';
+        div.innerHTML = `<span><strong>${escapeHTML(champ.label)}</strong> (${champ.type})</span><button class="btn danger petit">Supprimer</button>`;
         div.querySelector('button').addEventListener('click', async () => {
-          state.champs.splice(index, 1);
-          await sauvegarderConfig();
-          afficherListeChampsAdmin();
-          afficherChampsFormulaire();
+          state.champs.splice(index, 1); await sauvegarderConfig();
+          afficherListeChampsAdmin(); afficherChampsFormulaire();
         });
-        conteneur.appendChild(div);
+        el.appendChild(div);
       });
     }
 
     document.getElementById('btn-vider-champs').addEventListener('click', async () => {
-      if (!confirm('Supprimer TOUS les champs et repartir à 0 ?')) return;
-      state.champs = [];
-      await sauvegarderConfig();
-      afficherListeChampsAdmin();
-      afficherChampsFormulaire();
-      logAction('Tous les champs supprimés (repartir à 0)');
+      if (!confirm('Tout supprimer et repartir à 0 ?')) return;
+      state.champs = []; await sauvegarderConfig();
+      afficherListeChampsAdmin(); afficherChampsFormulaire(); logAction('Tous les champs supprimés');
     });
 
-    document.getElementById('nouveau-champ-type').addEventListener('change', (e) => {
+    document.getElementById('nouveau-champ-type').addEventListener('change', e => {
       document.getElementById('wrapper-options-select').hidden = e.target.value !== 'select';
     });
 
@@ -813,163 +843,108 @@
       const label = document.getElementById('nouveau-champ-nom').value.trim();
       const type = document.getElementById('nouveau-champ-type').value;
       const optionsBrutes = document.getElementById('nouveau-champ-options').value;
-      if (!label) return alert('Indiquez un nom de champ.');
+      if (!label) return alert('Nom requis.');
       const id = 'champ_' + Date.now();
-      const nouveau = { id, label, type, required: true };
-      if (type === 'select') {
-        nouveau.options = optionsBrutes.split(',').map(s => s.trim()).filter(Boolean);
-        if (nouveau.options.length === 0) nouveau.options = ['Option 1'];
-      }
-      state.champs.push(nouveau);
-      document.getElementById('nouveau-champ-nom').value = '';
-      document.getElementById('nouveau-champ-options').value = '';
-      await sauvegarderConfig();
-      afficherListeChampsAdmin();
-      afficherChampsFormulaire();
+      const n = { id, label, type, required: true };
+      if (type === 'select') { n.options = optionsBrutes.split(',').map(s => s.trim()).filter(Boolean); if (!n.options.length) n.options = ['Option 1']; }
+      state.champs.push(n);
+      document.getElementById('nouveau-champ-nom').value = ''; document.getElementById('nouveau-champ-options').value = '';
+      await sauvegarderConfig(); afficherListeChampsAdmin(); afficherChampsFormulaire();
     });
 
-    // ---------- TICKETS ADMIN ----------
     let tousLesTickets = [];
     async function chargerTicketsAdmin() {
       const tbody = document.getElementById('tbody-tickets');
-      const suivisListe = document.getElementById('suivis-liste');
       tbody.innerHTML = '<tr><td colspan="6">Chargement...</td></tr>';
       try {
         const snap = await getDocs(collection(db, "tickets"));
         tousLesTickets = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        afficherTicketsAdmin();
-        afficherSuivisRecents();
-        calculerStats();
-      } catch (e) {
-        tbody.innerHTML = '<tr><td colspan="6">Erreur de chargement.</td></tr>';
-      }
+        afficherTicketsAdmin(); afficherSuivisRecents(); calculerStats();
+      } catch { tbody.innerHTML = '<tr><td colspan="6">Erreur.</td></tr>'; }
     }
 
     function afficherTicketsAdmin() {
       const tbody = document.getElementById('tbody-tickets');
-      const filtreTexte = (document.getElementById('filtre-ticket-texte')?.value || '').toLowerCase();
-      const filtreStatut = document.getElementById('filtre-ticket-statut')?.value || '';
-      const filtrePrio = document.getElementById('filtre-ticket-priorite')?.value || '';
+      const ft = (document.getElementById('filtre-ticket-texte')?.value || '').toLowerCase();
+      const fs = document.getElementById('filtre-ticket-statut')?.value || '';
+      const fp = document.getElementById('filtre-ticket-priorite')?.value || '';
 
       const filtres = tousLesTickets.filter(t => {
-        if (filtreStatut && (t.statut || 'Nouveau') !== filtreStatut) return false;
-        if (filtrePrio && (t.priorite || 'Normale') !== filtrePrio) return false;
-        if (filtreTexte) {
-          const str = JSON.stringify(t).toLowerCase();
-          if (!str.includes(filtreTexte)) return false;
-        }
+        if (fs && (t.statut || 'Nouveau') !== fs) return false;
+        if (fp && (t.priorite || 'Normale') !== fp) return false;
+        if (ft && !JSON.stringify(t).toLowerCase().includes(ft)) return false;
         return true;
       });
 
-      if (filtres.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6">Aucun ticket trouvé.</td></tr>';
-        return;
-      }
+      if (!filtres.length) { tbody.innerHTML = '<tr><td colspan="6">Aucun ticket.</td></tr>'; return; }
       tbody.innerHTML = '';
       filtres.forEach(t => {
         const tr = document.createElement('tr');
-        const resume = Object.entries(t.details || {})
-          .slice(0, 2).map(([k, v]) => `<strong>${escapeHTML(k)}:</strong> ${escapeHTML(v)}`).join('<br>');
+        const resume = Object.entries(t.details || {}).slice(0, 2).map(([k, v]) => `<strong>${escapeHTML(k)}:</strong> ${escapeHTML(v)}`).join('<br>');
         tr.innerHTML = `
           <td><span class="ref-lien">${escapeHTML(t.reference)}</span></td>
           <td>${escapeHTML(t.date)}</td>
           <td>${escapeHTML(t.statut || 'Nouveau')}</td>
           <td>${escapeHTML(t.priorite || 'Normale')}</td>
           <td>${resume}</td>
-          <td>
-            <button class="btn secondaire petit btn-voir">Voir / Gérer</button>
-          </td>
+          <td><button class="btn secondaire petit">Voir / Gérer</button></td>
         `;
-        tr.querySelector('.ref-lien').addEventListener('click', () => {
-          history.pushState({}, '', `/ref/${encodeURIComponent(t.reference)}`);
-          verifierRoute();
-        });
-        tr.querySelector('.btn-voir').addEventListener('click', () => {
-          history.pushState({}, '', `/ref/${encodeURIComponent(t.reference)}`);
-          verifierRoute();
-        });
+        tr.querySelector('.ref-lien').addEventListener('click', () => { history.pushState({}, '', `/ref/${encodeURIComponent(t.reference)}`); verifierRoute(); });
+        tr.querySelector('button').addEventListener('click', () => { history.pushState({}, '', `/ref/${encodeURIComponent(t.reference)}`); verifierRoute(); });
         tbody.appendChild(tr);
       });
     }
 
-    ['filtre-ticket-texte','filtre-ticket-statut','filtre-ticket-priorite'].forEach(id => {
-      document.getElementById(id)?.addEventListener('input', afficherTicketsAdmin);
-    });
+    ['filtre-ticket-texte','filtre-ticket-statut','filtre-ticket-priorite'].forEach(id =>
+      document.getElementById(id)?.addEventListener('input', afficherTicketsAdmin));
     document.getElementById('btn-rafraichir-tickets').addEventListener('click', chargerTicketsAdmin);
 
     function afficherSuivisRecents() {
-      const el = document.getElementById('suivis-liste');
-      if (!el) return;
-      if (tousLesTickets.length === 0) { el.innerHTML = '<p>Aucun ticket.</p>'; return; }
+      const el = document.getElementById('suivis-liste'); if (!el) return;
+      if (!tousLesTickets.length) { el.innerHTML = '<p>Aucun ticket.</p>'; return; }
       el.innerHTML = '';
       tousLesTickets.slice(0, 10).forEach(t => {
-        const div = document.createElement('div');
-        div.className = 'item-champ';
-        div.innerHTML = `
-          <span><strong>${escapeHTML(t.reference)}</strong> — ${escapeHTML(t.statut || 'Nouveau')} (${escapeHTML(t.date)})</span>
-          <button class="btn secondaire petit">Ouvrir</button>
-        `;
-        div.querySelector('button').addEventListener('click', () => {
-          history.pushState({}, '', `/ref/${encodeURIComponent(t.reference)}`);
-          verifierRoute();
-        });
+        const div = document.createElement('div'); div.className = 'item-champ';
+        div.innerHTML = `<span><strong>${escapeHTML(t.reference)}</strong> — ${escapeHTML(t.statut || 'Nouveau')} (${escapeHTML(t.date)})</span><button class="btn secondaire petit">Ouvrir</button>`;
+        div.querySelector('button').addEventListener('click', () => { history.pushState({}, '', `/ref/${encodeURIComponent(t.reference)}`); verifierRoute(); });
         el.appendChild(div);
       });
     }
 
     document.getElementById('btn-rechercher-ref').addEventListener('click', () => {
       const val = document.getElementById('suivi-ref-input').value.trim().toUpperCase();
-      if (!val) return alert('Entrez une référence.');
-      history.pushState({}, '', `/ref/${encodeURIComponent(val)}`);
-      verifierRoute();
+      if (!val) return alert('Référence requise.');
+      history.pushState({}, '', `/ref/${encodeURIComponent(val)}`); verifierRoute();
     });
 
-    // ---------- STATS ----------
     function calculerStats() {
-      const el = document.getElementById('stats-contenu');
-      if (!el) return;
-      const total = tousLesTickets.length;
-      const parStatut = {};
-      const parPrio = {};
+      const el = document.getElementById('stats-contenu'); if (!el) return;
+      const parStatut = {}, parPrio = {};
       tousLesTickets.forEach(t => {
-        const s = t.statut || 'Nouveau';
-        parStatut[s] = (parStatut[s] || 0) + 1;
-        const p = t.priorite || 'Normale';
-        parPrio[p] = (parPrio[p] || 0) + 1;
+        const s = t.statut || 'Nouveau'; parStatut[s] = (parStatut[s] || 0) + 1;
+        const p = t.priorite || 'Normale'; parPrio[p] = (parPrio[p] || 0) + 1;
       });
-      const cartes = [
-        `<div class="stat-carte"><strong>${total}</strong>Total tickets</div>`,
+      el.innerHTML = [
+        `<div class="stat-carte"><strong>${tousLesTickets.length}</strong>Total tickets</div>`,
         ...Object.entries(parStatut).map(([s, n]) => `<div class="stat-carte"><strong>${n}</strong>${escapeHTML(s)}</div>`),
         ...Object.entries(parPrio).map(([p, n]) => `<div class="stat-carte"><strong>${n}</strong>Priorité ${escapeHTML(p)}</div>`)
-      ];
-      el.innerHTML = cartes.join('');
+      ].join('');
     }
 
-    // ---------- LOGS ----------
     function afficherLogs() {
-      const el = document.getElementById('logs-contenu');
-      if (!el) return;
-      if (!state.logs.length) { el.innerHTML = '<p>Aucune action enregistrée.</p>'; return; }
+      const el = document.getElementById('logs-contenu'); if (!el) return;
+      if (!state.logs.length) { el.innerHTML = '<p>Aucune action.</p>'; return; }
       el.innerHTML = state.logs.map(l => `<div class="commentaire-item"><small>${escapeHTML(l.date)}</small><br>${escapeHTML(l.message)}</div>`).join('');
     }
 
-    // ---------- ACTIONS ADMIN ----------
     document.getElementById('btn-ajouter-alerte').addEventListener('click', async () => {
       const input = document.getElementById('input-alerte');
       const niveau = document.getElementById('input-alerte-niveau').value;
       const expire = document.getElementById('input-alerte-expire').value;
       if (!input.value.trim()) return;
-      state.alertes.push({
-        texte: input.value.trim(),
-        niveau,
-        expire: expire || null,
-        date: new Date().toLocaleString('fr-FR')
-      });
-      input.value = '';
-      await sauvegarderConfig();
-      afficherAlertesAdmin();
-      afficherAlertesPubliques();
-      logAction(`Alerte publiée (${niveau})`);
+      state.alertes.push({ texte: input.value.trim(), niveau, expire: expire || null, date: new Date().toLocaleString('fr-FR') });
+      input.value = ''; await sauvegarderConfig();
+      afficherAlertesAdmin(); afficherAlertesPubliques(); logAction(`Alerte (${niveau}) publiée`);
     });
 
     function appliquerCSS(css) {
@@ -980,10 +955,7 @@
 
     document.getElementById('btn-appliquer-css').addEventListener('click', async () => {
       state.cssPerso = document.getElementById('input-css').value;
-      appliquerCSS(state.cssPerso);
-      await sauvegarderConfig();
-      alert('Style CSS appliqué.');
-      logAction('CSS personnalisé mis à jour');
+      appliquerCSS(state.cssPerso); await sauvegarderConfig(); alert('CSS appliqué.');
     });
 
     document.getElementById('btn-save-identite').addEventListener('click', async () => {
@@ -993,49 +965,28 @@
       state.info = document.getElementById('admin-info').value;
       state.titrePortail = document.getElementById('admin-titre-portail').value;
       state.infoPortail = document.getElementById('admin-info-portail').value;
-      await sauvegarderConfig();
-      appliquerTextes();
-      alert('Textes mis à jour.');
-      logAction('Textes de l\'interface mis à jour');
+      await sauvegarderConfig(); appliquerTextes(); alert('Textes mis à jour.');
     });
 
-    document.getElementById('btn-retour-public').addEventListener('click', () => {
-      history.pushState({}, '', '/');
-      verifierRoute();
-    });
+    document.getElementById('btn-retour-public').addEventListener('click', () => { history.pushState({}, '', '/'); verifierRoute(); });
 
-    // ---------- IMPORT / EXPORT ----------
     document.getElementById('btn-export-json').addEventListener('click', () => {
-      const data = JSON.stringify({
-        college: state.college, ville: state.ville, titre: state.titre,
-        titrePortail: state.titrePortail, infoPortail: state.infoPortail,
-        info: state.info, alertes: state.alertes, cssPerso: state.cssPerso,
-        champs: state.champs
-      }, null, 2);
+      const data = JSON.stringify({ ...state }, null, 2);
       const blob = new Blob([data], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'config-college.json';
+      const a = document.createElement('a'); a.href = url; a.download = 'config-college.json';
       a.click(); URL.revokeObjectURL(url);
     });
 
     document.getElementById('btn-import-json').addEventListener('click', async () => {
       try {
-        const parsed = JSON.parse(document.getElementById('input-import-json').value);
-        Object.assign(state, parsed);
-        await sauvegarderConfig();
-        appliquerTextes();
-        afficherChampsFormulaire();
-        afficherListeChampsAdmin();
-        afficherAlertesPubliques();
-        afficherAlertesAdmin();
-        alert('Configuration importée.');
-      } catch {
-        alert('JSON invalide.');
-      }
+        Object.assign(state, JSON.parse(document.getElementById('input-import-json').value));
+        await sauvegarderConfig(); appliquerTextes(); afficherChampsFormulaire();
+        afficherListeChampsAdmin(); afficherAlertesPubliques(); afficherAlertesAdmin();
+        alert('Config importée.');
+      } catch { alert('JSON invalide.'); }
     });
 
-    // ---------- DIVERS ----------
     function escapeHTML(str) {
       return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     }
