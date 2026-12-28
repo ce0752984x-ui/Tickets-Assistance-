@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Assistance Technique - Collège</title>
   <style>
-    /* --- STYLE INSTITUTIONNEL EXACT --- */
     @font-face { font-family: Marianne; font-weight: 400; font-display: swap;
       src: url(https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.12.1/dist/fonts/Marianne-Regular.woff2); }
     @font-face { font-family: Marianne; font-weight: 700; font-display: swap;
@@ -26,11 +25,14 @@
     h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 1.5rem; }
     h1::after { content: ""; display: block; width: 4rem; height: 4px; margin-top: .6rem; background: var(--bleu); }
     h2 { color: var(--bleu); font-size: 1.2rem; margin: .5rem 0; }
+    h3 { color: var(--bleu); font-size: 1rem; margin: .5rem 0; }
     p { margin-bottom: .75rem; }
-    .info { display: flex; border: 1px solid var(--info); margin-bottom: 1.5rem; }
+    .info { display: flex; border: 1px solid var(--info); margin-bottom: 1rem; }
     .info::before { content: "!"; flex: 0 0 2.6rem; text-align: center; padding-top: .8rem;
       background: var(--info); color: #fff; font-weight: 700; font-size: 1.3rem; }
-    .info p { margin: 0; padding: .9rem 1rem; }
+    .info p { margin: 0; padding: .9rem 1rem; flex: 1; }
+    .info.urgent { border-color: var(--rouge); }
+    .info.urgent::before { background: var(--rouge); }
     .carte { border: 1px solid var(--bord); border-bottom: 4px solid var(--bleu); padding: 1.25rem; margin-bottom: 1rem; }
     .carte.urgent { border-bottom-color: var(--rouge); }
     .badge { background: #e8edff; color: var(--info); border-radius: .25rem; padding: .1rem .5rem;
@@ -40,41 +42,56 @@
       padding: .5rem 1rem; cursor: pointer; touch-action: manipulation; }
     .btn:hover { background: #1212ff; }
     .btn.secondaire { background: #fff; color: var(--bleu); }
+    .btn.danger { background: var(--rouge); border-color: var(--rouge); }
+    .btn.petit { padding: .25rem .55rem; font-size: .85rem; }
     input, select, textarea { font: inherit; width: 100%; padding: .55rem .75rem; margin-bottom: 1rem;
       background: #eee; border: 0; border-radius: .25rem .25rem 0 0; box-shadow: inset 0 -2px 0 #3a3a3a; }
     input[type=checkbox], input[type=radio] { width: auto; margin-right: .4rem; }
     table { width: 100%; border-collapse: collapse; }
-    th, td { border-bottom: 1px solid var(--bord); padding: .6rem; text-align: left; }
+    th, td { border-bottom: 1px solid var(--bord); padding: .6rem; text-align: left; vertical-align: top; }
     th { background: var(--gris); }
     footer { border-top: 2px solid var(--bleu); padding: 1.5rem; text-align: center; font-weight: 700; }
 
-    /* --- RÈGLES COMPLÉMENTAIRES --- */
     .champ { margin-bottom: 1rem; }
     .champ label { display: block; font-weight: 700; margin-bottom: .25rem; font-size: .95rem; }
     .champ input, .champ select, .champ textarea { margin-bottom: 0; }
     .grille-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .grille-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
     .code-box { background: var(--gris); border: 1px solid var(--bord); padding: 1rem; margin: 1rem 0; font-weight: 700; word-break: break-all; }
     .admin-section { margin-top: 2rem; border-top: 2px solid var(--bord); padding-top: 1.5rem; }
     .liste-champs { margin-top: 1rem; }
     .item-champ { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .5rem;
       border-bottom: 1px solid var(--bord); background: var(--gris); margin-bottom: .5rem; flex-wrap: wrap; }
     .nav-admin { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: .5rem; }
-    .centre-portail { text-align: center; padding: 3rem 1rem; }
+    .centre-portail { text-align: center; padding: 2rem 1rem; }
     .erreur-msg { color: var(--rouge); font-weight: 700; margin-bottom: 1rem; }
+    .volet-nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--bord); padding-bottom: .75rem; }
+    .volet-nav button { font: inherit; background: #fff; color: var(--bleu); border: 1px solid var(--bleu);
+      padding: .45rem .8rem; cursor: pointer; }
+    .volet-nav button.actif { background: var(--bleu); color: #fff; }
+    .stat-carte { border: 1px solid var(--bord); padding: 1rem; text-align: center; }
+    .stat-carte strong { display: block; font-size: 2rem; color: var(--bleu); }
+    .filtres { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .filtres input, .filtres select { margin-bottom: 0; width: auto; flex: 1 1 12rem; }
+    .ref-lien { color: var(--bleu); font-weight: 700; text-decoration: underline; cursor: pointer; }
+    .commentaire-item { background: var(--gris); border-left: 3px solid var(--bleu); padding: .5rem .75rem; margin-bottom: .5rem; font-size: .95rem; }
+    .msg-actions { display: flex; gap: .35rem; margin-left: .5rem; }
 
     @media (max-width: 900px) {
       main { padding: 1.5rem 1rem; }
       h1 { font-size: 1.8rem; }
+      .grille-3 { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 640px) {
       .entete { padding: 1.1rem 1rem .9rem; }
       h1 { font-size: 1.5rem; }
-      .grille-2 { grid-template-columns: 1fr; }
+      .grille-2, .grille-3 { grid-template-columns: 1fr; }
       table { display: block; overflow-x: auto; white-space: nowrap; }
       .nav-admin { flex-direction: column; align-items: flex-start; }
       .btn { width: 100%; text-align: center; }
-      .item-champ .btn { width: auto; }
-      .centre-portail { padding: 1.5rem .5rem; }
+      .btn.petit, .item-champ .btn, .volet-nav button { width: auto; }
+      .centre-portail { padding: 1rem .5rem; }
+      .msg-actions { flex-direction: column; margin-left: 0; margin-top: .5rem; }
     }
   </style>
 </head>
@@ -89,36 +106,56 @@
   </header>
 
   <main>
-    <!-- 1. PORTAIL -->
+    <!-- ================= 1. PORTAIL D'ACCUEIL ================= -->
     <section id="vue-portail">
       <div class="centre-portail">
-        <h1>Accès à la plateforme</h1>
-        <div class="info" style="text-align:left; max-width: 40rem; margin: 1.5rem auto;">
-          <p>Vous devez confirmer votre souhait avant d'accéder au formulaire d'assistance technique.</p>
+        <h1 id="titre-portail">Accès à la plateforme</h1>
+        <div class="info">
+          <p id="info-portail">Bienvenue sur la plateforme d'assistance technique du collège.</p>
         </div>
-        <article class="carte" style="max-width: 40rem; margin: 0 auto;">
-          <span class="badge">Portail</span>
-          <h2>Je Souhaite accéder à la plateforme.</h2>
-          <p>Cliquez sur le bouton ci-dessous pour ouvrir le formulaire de création de ticket.</p>
-          <button class="btn" id="btn-entrer">Je Souhaite accéder à la plateforme.</button>
-        </article>
+        <div id="alertes-portail"></div>
+
+        <div class="grille-2" style="max-width: 48rem; margin: 1.5rem auto;">
+          <article class="carte">
+            <span class="badge">Nouveau</span>
+            <h2>Créer un ticket</h2>
+            <p>Signaler un problème technique (ordinateur, réseau, vidéoprojecteur...).</p>
+            <button class="btn" id="btn-aller-creer">Je souhaite créer un ticket</button>
+          </article>
+
+          <article class="carte">
+            <span class="badge">Suivi</span>
+            <h2>Accéder à mon ticket</h2>
+            <p>Retrouver un ticket existant grâce à son code de référence.</p>
+            <div class="champ">
+              <label for="portail-ref">Code de référence (ex : REF-21-1234)</label>
+              <input type="text" id="portail-ref" placeholder="REF-21-XXXX">
+            </div>
+            <button class="btn secondaire" id="btn-aller-ref">Accéder à mon ticket</button>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- 2. FORMULAIRE PUBLIC -->
+    <!-- ================= 2. FORMULAIRE PUBLIC ================= -->
     <section id="vue-publique" hidden>
-      <h1 id="titre-principal">Assistance technique</h1>
+      <div class="nav-admin">
+        <h1 id="titre-principal">Assistance technique</h1>
+        <button class="btn secondaire" id="btn-retour-accueil">Retour à l'accueil</button>
+      </div>
       <div class="info"><p id="message-info"></p></div>
       <div id="zone-alertes"></div>
 
       <article class="carte">
         <span class="badge">Formulaire</span>
         <h2>Créer un ticket d'assistance</h2>
-        <p>Renseignez les informations ci-dessous. Un fichier récapitulatif sera généré automatiquement.</p>
+        <div id="aucun-champ-msg" class="info" hidden>
+          <p>Aucun champ n'est configuré pour le moment. Contactez la direction.</p>
+        </div>
 
         <form id="form-ticket">
           <div id="conteneur-champs"></div>
-          <button type="submit" class="btn">Créer le ticket</button>
+          <button type="submit" class="btn" id="btn-submit-ticket">Créer le ticket</button>
         </form>
 
         <div id="resultat-ticket" hidden>
@@ -128,16 +165,28 @@
           </div>
           <p>Le fichier récapitulatif a été téléchargé automatiquement.</p>
           <p><strong>Consigne :</strong> Revenez dans moins de 3h00.</p>
-          <button class="btn secondaire" id="btn-nouveau-ticket">Créer un autre ticket</button>
+          <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
+            <button class="btn secondaire" id="btn-voir-mon-ticket">Voir le suivi du ticket</button>
+            <button class="btn secondaire" id="btn-nouveau-ticket">Créer un autre ticket</button>
+          </div>
         </div>
       </article>
     </section>
 
-    <!-- 3. ADMIN -->
+    <!-- ================= 3. PAGE SUIVI PAR RÉFÉRENCE (/ref/REF-21-XXXX) ================= -->
+    <section id="vue-ref" hidden>
+      <div class="nav-admin">
+        <h1>Suivi du ticket</h1>
+        <button class="btn secondaire" id="btn-ref-retour">Retour à l'accueil</button>
+      </div>
+      <div id="ref-contenu"></div>
+    </section>
+
+    <!-- ================= 4. VUE ADMIN (/admin) ================= -->
     <section id="vue-admin" hidden>
       <div id="admin-login">
         <h1>Connexion Direction</h1>
-        <div class="info"><p>Cet espace est réservé aux membres de la direction. Veuillez vous authentifier.</p></div>
+        <div class="info"><p>Cet espace est réservé aux membres de la direction.</p></div>
         <article class="carte" style="max-width: 30rem;">
           <span class="badge">Authentification</span>
           <h2>Connexion</h2>
@@ -159,71 +208,202 @@
       <div id="admin-contenu" hidden>
         <div class="nav-admin">
           <h1>Administration</h1>
-          <div>
+          <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
             <button class="btn secondaire" id="btn-retour-public">Retour au site public</button>
             <button class="btn secondaire" id="btn-deconnexion">Déconnexion</button>
           </div>
         </div>
 
-        <article class="carte">
-          <span class="badge">Communication</span>
-          <h2>Messages d'alerte & Style CSS</h2>
-          <div class="champ">
-            <label for="input-alerte">Nouveau message d'alerte</label>
-            <input type="text" id="input-alerte" placeholder="Exemple : Maintenance prévue ce soir à 18h00">
-          </div>
-          <button class="btn" id="btn-ajouter-alerte">Publier l'alerte</button>
+        <!-- VOLET DE NAVIGATION PAR CATÉGORIES -->
+        <nav class="volet-nav" aria-label="Navigation administration">
+          <button data-vue="admin-suivis" class="actif">Suivis</button>
+          <button data-vue="admin-tickets">Tous les tickets</button>
+          <button data-vue="admin-communication">Communication</button>
+          <button data-vue="admin-config">Configuration A-Z</button>
+          <button data-vue="admin-stats">Statistiques</button>
+          <button data-vue="admin-logs">Journal</button>
+          <button data-vue="admin-io">Import / Export</button>
+        </nav>
 
-          <div class="champ" style="margin-top:1.5rem;">
-            <label for="input-css">Feuille de style personnalisée (Style.css)</label>
-            <textarea id="input-css" rows="3" placeholder="Exemple : h1 { color: #000091; }"></textarea>
-          </div>
-          <button class="btn secondaire" id="btn-appliquer-css">Appliquer le style CSS</button>
-        </article>
-
-        <article class="carte">
-          <span class="badge">Suivi</span>
-          <h2>Gestion des tickets</h2>
-          <table>
-            <thead>
-              <tr><th>Référence</th><th>Date</th><th>Détails</th><th>Action</th></tr>
-            </thead>
-            <tbody id="tbody-tickets"><tr><td colspan="4">Chargement...</td></tr></tbody>
-          </table>
-        </article>
-
-        <article class="carte">
-          <span class="badge">Configuration</span>
-          <h2>Personnalisation A à Z</h2>
-          <div class="grille-2">
-            <div class="champ"><label for="admin-college">Nom du collège</label><input type="text" id="admin-college"></div>
-            <div class="champ"><label for="admin-ville">Ville</label><input type="text" id="admin-ville"></div>
-          </div>
-          <div class="champ"><label for="admin-titre">Titre principal de la page</label><input type="text" id="admin-titre"></div>
-          <div class="champ"><label for="admin-info">Message d'information (bulle bleue)</label><input type="text" id="admin-info"></div>
-          <button class="btn" id="btn-save-identite">Enregistrer les textes</button>
-
-          <div class="admin-section">
-            <h2>Champs du formulaire de ticket</h2>
+        <!-- SOUS-VUE : SUIVIS (déroulant) -->
+        <div id="admin-suivis" class="sous-vue">
+          <article class="carte">
+            <span class="badge">Suivi</span>
+            <h2>Suivre un ticket (gestion)</h2>
             <div class="grille-2">
-              <div class="champ"><label for="nouveau-champ-nom">Nom du champ</label><input type="text" id="nouveau-champ-nom" placeholder="Ex : Salle de classe"></div>
               <div class="champ">
-                <label for="nouveau-champ-type">Type de champ</label>
-                <select id="nouveau-champ-type">
-                  <option value="text">Texte court</option>
-                  <option value="textarea">Texte long</option>
-                  <option value="select">Liste déroulante</option>
+                <label for="suivi-ref-input">Code de référence</label>
+                <input type="text" id="suivi-ref-input" placeholder="REF-21-XXXX">
+              </div>
+              <div class="champ">
+                <label for="suivi-statut-filtre">Filtrer par statut</label>
+                <select id="suivi-statut-filtre">
+                  <option value="">Tous</option>
+                  <option value="Nouveau">Nouveau</option>
+                  <option value="En cours">En cours</option>
+                  <option value="En attente">En attente</option>
+                  <option value="Résolu">Résolu</option>
+                  <option value="Clôturé">Clôturé</option>
                 </select>
               </div>
             </div>
-            <div class="champ" id="wrapper-options-select" hidden>
-              <label for="nouveau-champ-options">Options (séparées par des virgules)</label>
-              <input type="text" id="nouveau-champ-options" placeholder="Ex: Ordinateur, Vidéoprojecteur, Réseau">
+            <button class="btn" id="btn-rechercher-ref">Ouvrir le ticket</button>
+
+            <div class="admin-section">
+              <h2>Tickets récents</h2>
+              <div id="suivis-liste"></div>
             </div>
-            <button class="btn secondaire" id="btn-ajouter-champ">Ajouter ce champ</button>
-            <div class="liste-champs" id="liste-champs-admin"></div>
-          </div>
-        </article>
+          </article>
+        </div>
+
+        <!-- SOUS-VUE : TOUS LES TICKETS -->
+        <div id="admin-tickets" class="sous-vue" hidden>
+          <article class="carte">
+            <span class="badge">Suivi</span>
+            <h2>Gestion de tous les tickets</h2>
+            <div class="filtres">
+              <input type="text" id="filtre-ticket-texte" placeholder="Rechercher (réf, nom, classe...)">
+              <select id="filtre-ticket-statut">
+                <option value="">Tous les statuts</option>
+                <option value="Nouveau">Nouveau</option>
+                <option value="En cours">En cours</option>
+                <option value="En attente">En attente</option>
+                <option value="Résolu">Résolu</option>
+                <option value="Clôturé">Clôturé</option>
+              </select>
+              <select id="filtre-ticket-priorite">
+                <option value="">Toutes priorités</option>
+                <option value="Basse">Basse</option>
+                <option value="Normale">Normale</option>
+                <option value="Haute">Haute</option>
+                <option value="Urgente">Urgente</option>
+              </select>
+              <button class="btn secondaire" id="btn-rafraichir-tickets">Rafraîchir</button>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Référence</th><th>Date</th><th>Statut</th><th>Priorité</th><th>Résumé</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-tickets"><tr><td colspan="6">Chargement...</td></tr></tbody>
+            </table>
+          </article>
+        </div>
+
+        <!-- SOUS-VUE : COMMUNICATION -->
+        <div id="admin-communication" class="sous-vue" hidden>
+          <article class="carte">
+            <span class="badge">Communication</span>
+            <h2>Messages d'information & alertes</h2>
+            <p>Ajoutez des messages d'information (avec niveau, date d'expiration, actions).</p>
+            <div class="grille-2">
+              <div class="champ">
+                <label for="input-alerte">Texte du message</label>
+                <input type="text" id="input-alerte" placeholder="Ex : Maintenance ce soir à 18h">
+              </div>
+              <div class="champ">
+                <label for="input-alerte-niveau">Niveau</label>
+                <select id="input-alerte-niveau">
+                  <option value="info">Information</option>
+                  <option value="important">Important</option>
+                  <option value="urgent">Urgent (rouge)</option>
+                </select>
+              </div>
+            </div>
+            <div class="champ">
+              <label for="input-alerte-expire">Date d'expiration (optionnel)</label>
+              <input type="datetime-local" id="input-alerte-expire">
+            </div>
+            <button class="btn" id="btn-ajouter-alerte">Publier le message</button>
+
+            <div class="admin-section">
+              <h2>Messages publiés</h2>
+              <div id="liste-alertes-admin"></div>
+            </div>
+
+            <div class="admin-section">
+              <h2>Feuille de style personnalisée (Style.css)</h2>
+              <textarea id="input-css" rows="3" placeholder="Ex : h1 { color: #000091; }"></textarea>
+              <button class="btn secondaire" id="btn-appliquer-css">Appliquer le style CSS</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- SOUS-VUE : CONFIGURATION A-Z -->
+        <div id="admin-config" class="sous-vue" hidden>
+          <article class="carte">
+            <span class="badge">Configuration</span>
+            <h2>Personnalisation A à Z</h2>
+            <div class="grille-2">
+              <div class="champ"><label for="admin-college">Nom du collège</label><input type="text" id="admin-college"></div>
+              <div class="champ"><label for="admin-ville">Ville</label><input type="text" id="admin-ville"></div>
+            </div>
+            <div class="champ"><label for="admin-titre">Titre principal</label><input type="text" id="admin-titre"></div>
+            <div class="champ"><label for="admin-info">Message d'information (bulle bleue)</label><input type="text" id="admin-info"></div>
+            <div class="champ"><label for="admin-titre-portail">Titre du portail d'accueil</label><input type="text" id="admin-titre-portail"></div>
+            <div class="champ"><label for="admin-info-portail">Message du portail</label><input type="text" id="admin-info-portail"></div>
+            <button class="btn" id="btn-save-identite">Enregistrer les textes</button>
+
+            <div class="admin-section">
+              <h2>Champs du formulaire de ticket</h2>
+              <p>Vous pouvez supprimer tous les champs pour repartir à zéro.</p>
+              <div class="grille-2">
+                <div class="champ"><label for="nouveau-champ-nom">Nom du champ</label><input type="text" id="nouveau-champ-nom" placeholder="Ex : Salle de classe"></div>
+                <div class="champ">
+                  <label for="nouveau-champ-type">Type de champ</label>
+                  <select id="nouveau-champ-type">
+                    <option value="text">Texte court</option>
+                    <option value="textarea">Texte long</option>
+                    <option value="select">Liste déroulante</option>
+                  </select>
+                </div>
+              </div>
+              <div class="champ" id="wrapper-options-select" hidden>
+                <label for="nouveau-champ-options">Options (séparées par des virgules)</label>
+                <input type="text" id="nouveau-champ-options" placeholder="Ex: Ordinateur, Vidéoprojecteur">
+              </div>
+              <div style="display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem;">
+                <button class="btn secondaire" id="btn-ajouter-champ">Ajouter ce champ</button>
+                <button class="btn danger" id="btn-vider-champs">Tout supprimer (repartir à 0)</button>
+              </div>
+              <div class="liste-champs" id="liste-champs-admin"></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- SOUS-VUE : STATISTIQUES -->
+        <div id="admin-stats" class="sous-vue" hidden>
+          <article class="carte">
+            <span class="badge">Tableau de bord</span>
+            <h2>Statistiques</h2>
+            <div class="grille-3" id="stats-contenu"></div>
+          </article>
+        </div>
+
+        <!-- SOUS-VUE : JOURNAL -->
+        <div id="admin-logs" class="sous-vue" hidden>
+          <article class="carte">
+            <span class="badge">Historique</span>
+            <h2>Journal des actions</h2>
+            <div id="logs-contenu"></div>
+          </article>
+        </div>
+
+        <!-- SOUS-VUE : IMPORT / EXPORT -->
+        <div id="admin-io" class="sous-vue" hidden>
+          <article class="carte">
+            <span class="badge">Données</span>
+            <h2>Export / Import de la configuration</h2>
+            <button class="btn" id="btn-export-json">Exporter la config (JSON)</button>
+            <div class="admin-section">
+              <h2>Importer une configuration</h2>
+              <textarea id="input-import-json" rows="4" placeholder="Collez ici le JSON exporté"></textarea>
+              <button class="btn secondaire" id="btn-import-json">Importer</button>
+            </div>
+          </article>
+        </div>
+
       </div>
     </section>
   </main>
@@ -234,8 +414,9 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
       from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, setDoc, getDoc }
-      from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getFirestore, collection, addDoc, getDocs, deleteDoc, doc, setDoc, getDoc, updateDoc, query, where, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCXmutH9PaDwEo8dxZizJYoQGV7IGFcbek",
@@ -245,7 +426,6 @@
       messagingSenderId: "704246669453",
       appId: "1:704246669453:web:8c9cb8b76bc7fd385a82c4"
     };
-
     const ADMIN_UID = "FHJbGQe2HNfy7pwQTyoyCDTWJKg1";
 
     const app = initializeApp(firebaseConfig);
@@ -256,136 +436,126 @@
       college: "Collège Jean Jaurès",
       ville: "Ville",
       titre: "Assistance technique",
-      info: "Bienvenue sur la plateforme d'assistance technique du collège. Remplissez le formulaire pour créer un ticket.",
-      alertes: [],
+      titrePortail: "Accès à la plateforme",
+      infoPortail: "Bienvenue sur la plateforme d'assistance technique du collège.",
+      info: "Remplissez le formulaire ci-dessous pour créer un ticket.",
+      alertes: [],       // { texte, niveau, expire, date }
       cssPerso: "",
-      champs: [
-        { id: "nom", label: "Nom et prénom", type: "text", required: true },
-        { id: "classe", label: "Classe (ex: 3ème B)", type: "text", required: true },
-        { id: "categorie", label: "Type de problème", type: "select", options: ["Ordinateur", "Connexion / Réseau", "Vidéoprojecteur", "Autre"], required: true },
-        { id: "description", label: "Description du problème", type: "textarea", required: true }
-      ]
+      champs: [],        // repart à 0 si supprimé
+      logs: []
     };
 
+    // ---------- LOGS ----------
+    function logAction(message) {
+      state.logs.unshift({ date: new Date().toLocaleString('fr-FR'), message });
+      if (state.logs.length > 100) state.logs.pop();
+      sauvegarderConfig();
+    }
+
+    // ---------- CONFIG ----------
     async function chargerConfig() {
       try {
         const snap = await getDoc(doc(db, "config", "site"));
         if (snap.exists()) {
-          Object.assign(state, snap.data());
-          appliquerTextes();
-          afficherAlertes();
-          afficherChampsFormulaire();
-          afficherListeChampsAdmin();
-          if (state.cssPerso) appliquerCSS(state.cssPerso);
-        } else {
-          appliquerTextes();
-          afficherAlertes();
+          const data = snap.data();
+          Object.assign(state, data);
+          if (!Array.isArray(state.champs)) state.champs = [];
+          if (!Array.isArray(state.alertes)) state.alertes = [];
+          if (!Array.isArray(state.logs)) state.logs = [];
         }
       } catch (e) {
         console.warn("Config non chargée :", e);
-        appliquerTextes();
       }
+      appliquerTextes();
+      afficherAlertesPubliques();
+      afficherChampsFormulaire();
+      afficherListeChampsAdmin();
+      afficherAlertesAdmin();
+      if (state.cssPerso) appliquerCSS(state.cssPerso);
     }
 
     async function sauvegarderConfig() {
-      await setDoc(doc(db, "config", "site"), {
-        college: state.college,
-        ville: state.ville,
-        titre: state.titre,
-        info: state.info,
-        alertes: state.alertes,
-        cssPerso: state.cssPerso,
-        champs: state.champs
-      });
-    }
-
-    async function init() {
-      afficherChampsFormulaire();
-      afficherListeChampsAdmin();
-      await chargerConfig();
-      verifierRoute();
-      window.addEventListener('popstate', verifierRoute);
-    }
-
-    function verifierRoute() {
-      const path = window.location.pathname;
-      const estAdmin = path.endsWith('/admin') || window.location.hash === '#admin';
-
-      document.getElementById('vue-portail').hidden = estAdmin;
-      document.getElementById('vue-publique').hidden = true;
-      document.getElementById('vue-admin').hidden = !estAdmin;
-
-      if (estAdmin) {
-        onAuthStateChanged(auth, (user) => {
-          const estAutorise = user && user.uid === ADMIN_UID;
-          if (estAutorise) {
-            document.getElementById('admin-login').hidden = true;
-            document.getElementById('admin-contenu').hidden = false;
-            document.getElementById('admin-college').value = state.college;
-            document.getElementById('admin-ville').value = state.ville;
-            document.getElementById('admin-titre').value = state.titre;
-            document.getElementById('admin-info').value = state.info;
-            chargerTicketsAdmin();
-            afficherListeChampsAdmin();
-          } else {
-            document.getElementById('admin-login').hidden = false;
-            document.getElementById('admin-contenu').hidden = true;
-            if (user) {
-              signOut(auth);
-              const erreurEl = document.getElementById('login-erreur');
-              erreurEl.textContent = "Accès refusé : ce compte n'est pas administrateur.";
-              erreurEl.hidden = false;
-            }
-          }
-        });
-      } else {
-        document.getElementById('vue-portail').hidden = false;
-        document.getElementById('vue-publique').hidden = true;
-      }
-    }
-
-    document.getElementById('btn-entrer').addEventListener('click', () => {
-      document.getElementById('vue-portail').hidden = true;
-      document.getElementById('vue-publique').hidden = false;
-    });
-
-    document.getElementById('form-login').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('login-email').value;
-      const password = document.getElementById('login-password').value;
-      const erreurEl = document.getElementById('login-erreur');
-      erreurEl.hidden = true;
       try {
-        await signInWithEmailAndPassword(auth, email, password);
-      } catch {
-        erreurEl.textContent = "Identifiants incorrects ou accès refusé.";
-        erreurEl.hidden = false;
-      }
-    });
+        await setDoc(doc(db, "config", "site"), {
+          college: state.college, ville: state.ville, titre: state.titre,
+          titrePortail: state.titrePortail, infoPortail: state.infoPortail,
+          info: state.info, alertes: state.alertes, cssPerso: state.cssPerso,
+          champs: state.champs, logs: state.logs.slice(0, 50)
+        });
+      } catch (e) { console.error(e); }
+    }
 
-    document.getElementById('btn-deconnexion').addEventListener('click', () => signOut(auth));
-
+    // ---------- TEXTES ----------
     function appliquerTextes() {
       document.getElementById('nom-college').textContent = state.college;
       document.getElementById('ville-college').textContent = state.ville;
       document.getElementById('titre-principal').textContent = state.titre;
       document.getElementById('message-info').textContent = state.info;
+      document.getElementById('titre-portail').textContent = state.titrePortail;
+      document.getElementById('info-portail').textContent = state.infoPortail;
     }
 
-    function afficherAlertes() {
-      const zone = document.getElementById('zone-alertes');
-      zone.innerHTML = '';
-      state.alertes.forEach((texte) => {
-        const div = document.createElement('div');
-        div.className = 'info';
-        div.innerHTML = `<p>${escapeHTML(texte)}</p>`;
-        zone.appendChild(div);
+    // ---------- ALERTES PUBLIQUES ----------
+    function afficherAlertesPubliques() {
+      const zones = [
+        document.getElementById('zone-alertes'),
+        document.getElementById('alertes-portail')
+      ].filter(Boolean);
+      const maintenant = new Date();
+
+      zones.forEach(zone => {
+        zone.innerHTML = '';
+        state.alertes.forEach((a, idx) => {
+          if (a.expire && new Date(a.expire) < maintenant) return;
+          const div = document.createElement('div');
+          div.className = 'info' + (a.niveau === 'urgent' ? ' urgent' : '');
+          div.innerHTML = `<p><strong>${escapeHTML(a.niveau === 'urgent' ? 'URGENT : ' : a.niveau === 'important' ? 'IMPORTANT : ' : '')}</strong>${escapeHTML(a.texte)}
+            <span style="display:block; font-size:.8rem; color:#555;">Publié le ${escapeHTML(a.date || '')}</span></p>`;
+          zone.appendChild(div);
+        });
       });
     }
 
+    function afficherAlertesAdmin() {
+      const el = document.getElementById('liste-alertes-admin');
+      if (!el) return;
+      if (state.alertes.length === 0) {
+        el.innerHTML = '<p>Aucun message publié.</p>';
+        return;
+      }
+      el.innerHTML = '';
+      state.alertes.forEach((a, idx) => {
+        const div = document.createElement('div');
+        div.className = 'item-champ';
+        div.innerHTML = `
+          <span><strong>[${escapeHTML(a.niveau)}]</strong> ${escapeHTML(a.texte)} <small>(${escapeHTML(a.date || '')})</small></span>
+          <button class="btn danger petit">Supprimer</button>
+        `;
+        div.querySelector('button').addEventListener('click', async () => {
+          state.alertes.splice(idx, 1);
+          await sauvegarderConfig();
+          afficherAlertesAdmin();
+          afficherAlertesPubliques();
+        });
+        el.appendChild(div);
+      });
+    }
+
+    // ---------- FORMULAIRE PUBLIC ----------
     function afficherChampsFormulaire() {
       const conteneur = document.getElementById('conteneur-champs');
+      const msgVide = document.getElementById('aucun-champ-msg');
+      const btnSubmit = document.getElementById('btn-submit-ticket');
       conteneur.innerHTML = '';
+
+      if (state.champs.length === 0) {
+        msgVide.hidden = false;
+        btnSubmit.hidden = true;
+        return;
+      }
+      msgVide.hidden = true;
+      btnSubmit.hidden = false;
+
       state.champs.forEach(champ => {
         const div = document.createElement('div');
         div.className = 'champ';
@@ -396,30 +566,29 @@
 
         let input;
         if (champ.type === 'textarea') {
-          input = document.createElement('textarea');
-          input.rows = 3;
+          input = document.createElement('textarea'); input.rows = 3;
         } else if (champ.type === 'select') {
           input = document.createElement('select');
           (champ.options || []).forEach(opt => {
             const option = document.createElement('option');
-            option.value = opt;
-            option.textContent = opt;
+            option.value = opt; option.textContent = opt;
             input.appendChild(option);
           });
         } else {
-          input = document.createElement('input');
-          input.type = 'text';
+          input = document.createElement('input'); input.type = 'text';
         }
         input.id = `champ-${champ.id}`;
-        input.name = champ.id;
         if (champ.required) input.required = true;
         div.appendChild(input);
         conteneur.appendChild(div);
       });
     }
 
+    // ---------- TICKETS ----------
     document.getElementById('form-ticket').addEventListener('submit', async function(e) {
       e.preventDefault();
+      if (state.champs.length === 0) return;
+
       const numero = Math.floor(1000 + Math.random() * 9000);
       const reference = `REF-21-${numero}`;
       const donnees = {};
@@ -431,36 +600,28 @@
 
       try {
         await addDoc(collection(db, "tickets"), {
-          reference, date: dateStr, details: donnees, createdAt: new Date()
+          reference, date: dateStr, details: donnees,
+          statut: "Nouveau", priorite: "Normale", commentaires: [],
+          createdAt: serverTimestamp()
         });
-      } catch (err) {
-        console.error("Erreur Firestore:", err);
-      }
+      } catch (err) { console.error(err); }
 
-      let contenu = `=========================================\n`;
-      contenu += `TICKET D'ASSISTANCE TECHNIQUE\n`;
-      contenu += `Code de référence : ${reference}\n`;
-      contenu += `Date : ${dateStr}\n`;
-      contenu += `=========================================\n\n`;
-      state.champs.forEach(champ => {
-        contenu += `${champ.label} : ${donnees[champ.label]}\n`;
-      });
-      contenu += `\n-----------------------------------------\n`;
-      contenu += `Revenez dans moins de 3h00.\n`;
+      // Téléchargement TXT
+      let contenu = `=========================================\nTICKET D'ASSISTANCE TECHNIQUE\nCode : ${reference}\nDate : ${dateStr}\n=========================================\n\n`;
+      state.champs.forEach(champ => contenu += `${champ.label} : ${donnees[champ.label]}\n`);
+      contenu += `\nRevenez dans moins de 3h00.\n`;
 
       const blob = new Blob([contenu], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `${reference}.txt`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      a.href = url; a.download = `${reference}.txt`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
       URL.revokeObjectURL(url);
 
       document.getElementById('form-ticket').hidden = true;
       document.getElementById('resultat-ticket').hidden = false;
       document.getElementById('affichage-ref').textContent = reference;
+      document.getElementById('btn-voir-mon-ticket').dataset.ref = reference;
     });
 
     document.getElementById('btn-nouveau-ticket').addEventListener('click', () => {
@@ -469,75 +630,179 @@
       document.getElementById('resultat-ticket').hidden = true;
     });
 
-    async function chargerTicketsAdmin() {
-      const tbody = document.getElementById('tbody-tickets');
-      tbody.innerHTML = '<tr><td colspan="4">Chargement...</td></tr>';
+    document.getElementById('btn-voir-mon-ticket').addEventListener('click', function() {
+      const ref = this.dataset.ref;
+      history.pushState({}, '', `/ref/${ref}`);
+      verifierRoute();
+    });
+
+    // ---------- VUE SUIVI PAR REF (/ref/REF-21-XXXX) ----------
+    async function afficherVueRef(ref) {
+      const conteneur = document.getElementById('ref-contenu');
+      conteneur.innerHTML = '<p>Recherche du ticket...</p>';
+
       try {
-        const querySnapshot = await getDocs(collection(db, "tickets"));
-        if (querySnapshot.empty) {
-          tbody.innerHTML = '<tr><td colspan="4">Aucun ticket pour le moment.</td></tr>';
+        const snap = await getDocs(query(collection(db, "tickets"), where("reference", "==", ref)));
+        if (snap.empty) {
+          conteneur.innerHTML = `<div class="info"><p>Aucun ticket trouvé pour la référence <strong>${escapeHTML(ref)}</strong>.</p></div>`;
           return;
         }
-        tbody.innerHTML = '';
-        querySnapshot.forEach((docSnap) => {
-          const t = docSnap.data();
-          const tr = document.createElement('tr');
-          const resume = Object.entries(t.details || {})
-            .map(([k, v]) => `<strong>${escapeHTML(k)}:</strong> ${escapeHTML(v)}`).join('<br>');
-          tr.innerHTML = `
-            <td><strong>${escapeHTML(t.reference)}</strong></td>
-            <td>${escapeHTML(t.date)}</td>
-            <td>${resume}</td>
-            <td><button class="btn secondaire">Clôturer</button></td>
-          `;
-          tr.querySelector('button').addEventListener('click', async () => {
-            await deleteDoc(doc(db, "tickets", docSnap.id));
-            chargerTicketsAdmin();
-          });
-          tbody.appendChild(tr);
-        });
+        const docSnap = snap.docs[0];
+        const t = docSnap.data();
+        const details = Object.entries(t.details || {})
+          .map(([k, v]) => `<li><strong>${escapeHTML(k)} :</strong> ${escapeHTML(v)}</li>`).join('');
+        const coms = (t.commentaires || []).map(c => `<div class="commentaire-item"><strong>${escapeHTML(c.auteur || 'Direction')}</strong> — <small>${escapeHTML(c.date)}</small><br>${escapeHTML(c.texte)}</div>`).join('') || '<p>Aucun commentaire.</p>';
+
+        conteneur.innerHTML = `
+          <article class="carte">
+            <span class="badge">${escapeHTML(t.statut || 'Nouveau')}</span>
+            <h2>Ticket ${escapeHTML(t.reference)}</h2>
+            <p><strong>Date :</strong> ${escapeHTML(t.date)} | <strong>Priorité :</strong> ${escapeHTML(t.priorite || 'Normale')}</p>
+            <ul style="margin: .75rem 0 .75rem 1.25rem;">${details}</ul>
+            <div class="admin-section">
+              <h3>Commentaires</h3>
+              ${coms}
+            </div>
+          </article>
+        `;
       } catch (err) {
-        tbody.innerHTML = '<tr><td colspan="4">Erreur de chargement.</td></tr>';
+        conteneur.innerHTML = '<div class="info"><p>Erreur lors de la recherche.</p></div>';
       }
     }
 
-    document.getElementById('btn-ajouter-alerte').addEventListener('click', async () => {
-      const input = document.getElementById('input-alerte');
-      if (input.value.trim()) {
-        state.alertes.push(input.value.trim());
-        input.value = '';
-        await sauvegarderConfig();
-        afficherAlertes();
-        alert('Message d\'alerte publié.');
-      }
-    });
+    // ---------- ROUTEUR ----------
+    function verifierRoute() {
+      const path = window.location.pathname;
+      const estAdmin = path.endsWith('/admin') || window.location.hash === '#admin';
+      const matchRef = path.match(/^\/ref\/([^\/]+)$/);
 
-    function appliquerCSS(css) {
-      let styleTag = document.getElementById('custom-css');
-      if (!styleTag) {
-        styleTag = document.createElement('style');
-        styleTag.id = 'custom-css';
-        document.head.appendChild(styleTag);
+      document.getElementById('vue-portail').hidden = true;
+      document.getElementById('vue-publique').hidden = true;
+      document.getElementById('vue-ref').hidden = true;
+      document.getElementById('vue-admin').hidden = true;
+
+      if (estAdmin) {
+        document.getElementById('vue-admin').hidden = false;
+        onAuthStateChanged(auth, (user) => {
+          const ok = user && user.uid === ADMIN_UID;
+          document.getElementById('admin-login').hidden = ok;
+          document.getElementById('admin-contenu').hidden = !ok;
+          if (ok) {
+            chargerConfigAdminUI();
+            chargerTicketsAdmin();
+            afficherLogs();
+            calculerStats();
+          } else if (user) {
+            signOut(auth);
+            const err = document.getElementById('login-erreur');
+            err.textContent = "Accès refusé : ce compte n'est pas administrateur.";
+            err.hidden = false;
+          }
+        });
+      } else if (matchRef) {
+        document.getElementById('vue-ref').hidden = false;
+        afficherVueRef(decodeURIComponent(matchRef[1]));
+      } else {
+        document.getElementById('vue-portail').hidden = false;
       }
-      styleTag.textContent = css;
     }
 
-    document.getElementById('btn-appliquer-css').addEventListener('click', async () => {
-      const css = document.getElementById('input-css').value;
-      state.cssPerso = css;
-      appliquerCSS(css);
-      await sauvegarderConfig();
-      alert('Style CSS appliqué.');
+    // ---------- NAVIGATION PUBLIQUE ----------
+    document.getElementById('btn-aller-creer').addEventListener('click', () => {
+      document.getElementById('vue-portail').hidden = true;
+      document.getElementById('vue-publique').hidden = false;
     });
 
-    document.getElementById('btn-save-identite').addEventListener('click', async () => {
-      state.college = document.getElementById('admin-college').value;
-      state.ville = document.getElementById('admin-ville').value;
-      state.titre = document.getElementById('admin-titre').value;
-      state.info = document.getElementById('admin-info').value;
+    document.getElementById('btn-retour-accueil').addEventListener('click', () => {
+      history.pushState({}, '', '/');
+      verifierRoute();
+    });
+
+    document.getElementById('btn-ref-retour').addEventListener('click', () => {
+      history.pushState({}, '', '/');
+      verifierRoute();
+    });
+
+    document.getElementById('btn-aller-ref').addEventListener('click', () => {
+      const val = document.getElementById('portail-ref').value.trim().toUpperCase();
+      if (!val) return alert('Entrez une référence.');
+      history.pushState({}, '', `/ref/${encodeURIComponent(val)}`);
+      verifierRoute();
+    });
+
+    // ---------- AUTH ADMIN ----------
+    document.getElementById('form-login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      const err = document.getElementById('login-erreur');
+      err.hidden = true;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch {
+        err.textContent = "Identifiants incorrects.";
+        err.hidden = false;
+      }
+    });
+
+    document.getElementById('btn-deconnexion').addEventListener('click', () => signOut(auth));
+
+    // ---------- NAVIGATION ADMIN PAR VOLETS ----------
+    document.querySelectorAll('.volet-nav button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.volet-nav button').forEach(b => b.classList.remove('actif'));
+        btn.classList.add('actif');
+        document.querySelectorAll('.sous-vue').forEach(v => v.hidden = true);
+        const target = document.getElementById(btn.dataset.vue);
+        if (target) target.hidden = false;
+      });
+    });
+
+    // ---------- CHARGEMENT UI ADMIN ----------
+    function chargerConfigAdminUI() {
+      document.getElementById('admin-college').value = state.college;
+      document.getElementById('admin-ville').value = state.ville;
+      document.getElementById('admin-titre').value = state.titre;
+      document.getElementById('admin-info').value = state.info;
+      document.getElementById('admin-titre-portail').value = state.titrePortail;
+      document.getElementById('admin-info-portail').value = state.infoPortail;
+      afficherListeChampsAdmin();
+      afficherAlertesAdmin();
+    }
+
+    // ---------- LISTE CHAMPS ADMIN + SUPPRESSION TOTALE ----------
+    function afficherListeChampsAdmin() {
+      const conteneur = document.getElementById('liste-champs-admin');
+      if (!conteneur) return;
+      conteneur.innerHTML = '';
+      if (state.champs.length === 0) {
+        conteneur.innerHTML = '<p><em>Aucun champ configuré (0 champ).</em></p>';
+        return;
+      }
+      state.champs.forEach((champ, index) => {
+        const div = document.createElement('div');
+        div.className = 'item-champ';
+        div.innerHTML = `
+          <span><strong>${escapeHTML(champ.label)}</strong> (${champ.type})</span>
+          <button class="btn danger petit">Supprimer</button>
+        `;
+        div.querySelector('button').addEventListener('click', async () => {
+          state.champs.splice(index, 1);
+          await sauvegarderConfig();
+          afficherListeChampsAdmin();
+          afficherChampsFormulaire();
+        });
+        conteneur.appendChild(div);
+      });
+    }
+
+    document.getElementById('btn-vider-champs').addEventListener('click', async () => {
+      if (!confirm('Supprimer TOUS les champs et repartir à 0 ?')) return;
+      state.champs = [];
       await sauvegarderConfig();
-      appliquerTextes();
-      alert('Textes mis à jour.');
+      afficherListeChampsAdmin();
+      afficherChampsFormulaire();
+      logAction('Tous les champs supprimés (repartir à 0)');
     });
 
     document.getElementById('nouveau-champ-type').addEventListener('change', (e) => {
@@ -548,7 +813,7 @@
       const label = document.getElementById('nouveau-champ-nom').value.trim();
       const type = document.getElementById('nouveau-champ-type').value;
       const optionsBrutes = document.getElementById('nouveau-champ-options').value;
-      if (!label) return alert('Veuillez indiquer un nom de champ.');
+      if (!label) return alert('Indiquez un nom de champ.');
       const id = 'champ_' + Date.now();
       const nouveau = { id, label, type, required: true };
       if (type === 'select') {
@@ -563,37 +828,221 @@
       afficherChampsFormulaire();
     });
 
-    function afficherListeChampsAdmin() {
-      const conteneur = document.getElementById('liste-champs-admin');
-      conteneur.innerHTML = '';
-      state.champs.forEach((champ, index) => {
+    // ---------- TICKETS ADMIN ----------
+    let tousLesTickets = [];
+    async function chargerTicketsAdmin() {
+      const tbody = document.getElementById('tbody-tickets');
+      const suivisListe = document.getElementById('suivis-liste');
+      tbody.innerHTML = '<tr><td colspan="6">Chargement...</td></tr>';
+      try {
+        const snap = await getDocs(collection(db, "tickets"));
+        tousLesTickets = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        afficherTicketsAdmin();
+        afficherSuivisRecents();
+        calculerStats();
+      } catch (e) {
+        tbody.innerHTML = '<tr><td colspan="6">Erreur de chargement.</td></tr>';
+      }
+    }
+
+    function afficherTicketsAdmin() {
+      const tbody = document.getElementById('tbody-tickets');
+      const filtreTexte = (document.getElementById('filtre-ticket-texte')?.value || '').toLowerCase();
+      const filtreStatut = document.getElementById('filtre-ticket-statut')?.value || '';
+      const filtrePrio = document.getElementById('filtre-ticket-priorite')?.value || '';
+
+      const filtres = tousLesTickets.filter(t => {
+        if (filtreStatut && (t.statut || 'Nouveau') !== filtreStatut) return false;
+        if (filtrePrio && (t.priorite || 'Normale') !== filtrePrio) return false;
+        if (filtreTexte) {
+          const str = JSON.stringify(t).toLowerCase();
+          if (!str.includes(filtreTexte)) return false;
+        }
+        return true;
+      });
+
+      if (filtres.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6">Aucun ticket trouvé.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = '';
+      filtres.forEach(t => {
+        const tr = document.createElement('tr');
+        const resume = Object.entries(t.details || {})
+          .slice(0, 2).map(([k, v]) => `<strong>${escapeHTML(k)}:</strong> ${escapeHTML(v)}`).join('<br>');
+        tr.innerHTML = `
+          <td><span class="ref-lien">${escapeHTML(t.reference)}</span></td>
+          <td>${escapeHTML(t.date)}</td>
+          <td>${escapeHTML(t.statut || 'Nouveau')}</td>
+          <td>${escapeHTML(t.priorite || 'Normale')}</td>
+          <td>${resume}</td>
+          <td>
+            <button class="btn secondaire petit btn-voir">Voir / Gérer</button>
+          </td>
+        `;
+        tr.querySelector('.ref-lien').addEventListener('click', () => {
+          history.pushState({}, '', `/ref/${encodeURIComponent(t.reference)}`);
+          verifierRoute();
+        });
+        tr.querySelector('.btn-voir').addEventListener('click', () => {
+          history.pushState({}, '', `/ref/${encodeURIComponent(t.reference)}`);
+          verifierRoute();
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    ['filtre-ticket-texte','filtre-ticket-statut','filtre-ticket-priorite'].forEach(id => {
+      document.getElementById(id)?.addEventListener('input', afficherTicketsAdmin);
+    });
+    document.getElementById('btn-rafraichir-tickets').addEventListener('click', chargerTicketsAdmin);
+
+    function afficherSuivisRecents() {
+      const el = document.getElementById('suivis-liste');
+      if (!el) return;
+      if (tousLesTickets.length === 0) { el.innerHTML = '<p>Aucun ticket.</p>'; return; }
+      el.innerHTML = '';
+      tousLesTickets.slice(0, 10).forEach(t => {
         const div = document.createElement('div');
         div.className = 'item-champ';
         div.innerHTML = `
-          <span><strong>${escapeHTML(champ.label)}</strong> (${champ.type})</span>
-          <button class="btn secondaire">Supprimer</button>
+          <span><strong>${escapeHTML(t.reference)}</strong> — ${escapeHTML(t.statut || 'Nouveau')} (${escapeHTML(t.date)})</span>
+          <button class="btn secondaire petit">Ouvrir</button>
         `;
-        div.querySelector('button').addEventListener('click', async () => {
-          if (state.champs.length <= 1) return alert('Il doit rester au moins un champ.');
-          state.champs.splice(index, 1);
-          await sauvegarderConfig();
-          afficherListeChampsAdmin();
-          afficherChampsFormulaire();
+        div.querySelector('button').addEventListener('click', () => {
+          history.pushState({}, '', `/ref/${encodeURIComponent(t.reference)}`);
+          verifierRoute();
         });
-        conteneur.appendChild(div);
+        el.appendChild(div);
       });
     }
+
+    document.getElementById('btn-rechercher-ref').addEventListener('click', () => {
+      const val = document.getElementById('suivi-ref-input').value.trim().toUpperCase();
+      if (!val) return alert('Entrez une référence.');
+      history.pushState({}, '', `/ref/${encodeURIComponent(val)}`);
+      verifierRoute();
+    });
+
+    // ---------- STATS ----------
+    function calculerStats() {
+      const el = document.getElementById('stats-contenu');
+      if (!el) return;
+      const total = tousLesTickets.length;
+      const parStatut = {};
+      const parPrio = {};
+      tousLesTickets.forEach(t => {
+        const s = t.statut || 'Nouveau';
+        parStatut[s] = (parStatut[s] || 0) + 1;
+        const p = t.priorite || 'Normale';
+        parPrio[p] = (parPrio[p] || 0) + 1;
+      });
+      const cartes = [
+        `<div class="stat-carte"><strong>${total}</strong>Total tickets</div>`,
+        ...Object.entries(parStatut).map(([s, n]) => `<div class="stat-carte"><strong>${n}</strong>${escapeHTML(s)}</div>`),
+        ...Object.entries(parPrio).map(([p, n]) => `<div class="stat-carte"><strong>${n}</strong>Priorité ${escapeHTML(p)}</div>`)
+      ];
+      el.innerHTML = cartes.join('');
+    }
+
+    // ---------- LOGS ----------
+    function afficherLogs() {
+      const el = document.getElementById('logs-contenu');
+      if (!el) return;
+      if (!state.logs.length) { el.innerHTML = '<p>Aucune action enregistrée.</p>'; return; }
+      el.innerHTML = state.logs.map(l => `<div class="commentaire-item"><small>${escapeHTML(l.date)}</small><br>${escapeHTML(l.message)}</div>`).join('');
+    }
+
+    // ---------- ACTIONS ADMIN ----------
+    document.getElementById('btn-ajouter-alerte').addEventListener('click', async () => {
+      const input = document.getElementById('input-alerte');
+      const niveau = document.getElementById('input-alerte-niveau').value;
+      const expire = document.getElementById('input-alerte-expire').value;
+      if (!input.value.trim()) return;
+      state.alertes.push({
+        texte: input.value.trim(),
+        niveau,
+        expire: expire || null,
+        date: new Date().toLocaleString('fr-FR')
+      });
+      input.value = '';
+      await sauvegarderConfig();
+      afficherAlertesAdmin();
+      afficherAlertesPubliques();
+      logAction(`Alerte publiée (${niveau})`);
+    });
+
+    function appliquerCSS(css) {
+      let s = document.getElementById('custom-css');
+      if (!s) { s = document.createElement('style'); s.id = 'custom-css'; document.head.appendChild(s); }
+      s.textContent = css;
+    }
+
+    document.getElementById('btn-appliquer-css').addEventListener('click', async () => {
+      state.cssPerso = document.getElementById('input-css').value;
+      appliquerCSS(state.cssPerso);
+      await sauvegarderConfig();
+      alert('Style CSS appliqué.');
+      logAction('CSS personnalisé mis à jour');
+    });
+
+    document.getElementById('btn-save-identite').addEventListener('click', async () => {
+      state.college = document.getElementById('admin-college').value;
+      state.ville = document.getElementById('admin-ville').value;
+      state.titre = document.getElementById('admin-titre').value;
+      state.info = document.getElementById('admin-info').value;
+      state.titrePortail = document.getElementById('admin-titre-portail').value;
+      state.infoPortail = document.getElementById('admin-info-portail').value;
+      await sauvegarderConfig();
+      appliquerTextes();
+      alert('Textes mis à jour.');
+      logAction('Textes de l\'interface mis à jour');
+    });
 
     document.getElementById('btn-retour-public').addEventListener('click', () => {
       history.pushState({}, '', '/');
       verifierRoute();
     });
 
+    // ---------- IMPORT / EXPORT ----------
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const data = JSON.stringify({
+        college: state.college, ville: state.ville, titre: state.titre,
+        titrePortail: state.titrePortail, infoPortail: state.infoPortail,
+        info: state.info, alertes: state.alertes, cssPerso: state.cssPerso,
+        champs: state.champs
+      }, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'config-college.json';
+      a.click(); URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('btn-import-json').addEventListener('click', async () => {
+      try {
+        const parsed = JSON.parse(document.getElementById('input-import-json').value);
+        Object.assign(state, parsed);
+        await sauvegarderConfig();
+        appliquerTextes();
+        afficherChampsFormulaire();
+        afficherListeChampsAdmin();
+        afficherAlertesPubliques();
+        afficherAlertesAdmin();
+        alert('Configuration importée.');
+      } catch {
+        alert('JSON invalide.');
+      }
+    });
+
+    // ---------- DIVERS ----------
     function escapeHTML(str) {
-      return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+      return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     }
 
-    init();
+    chargerConfig();
+    verifierRoute();
+    window.addEventListener('popstate', verifierRoute);
   </script>
 </body>
 </html>
